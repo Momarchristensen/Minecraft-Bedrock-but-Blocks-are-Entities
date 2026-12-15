@@ -1,0 +1,28 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "be:amethyst_cluster",
+            "geometry": {
+                "default": "geometry.amethyst_cluster"
+            },
+            "textures": {
+                "default": "textures/blocks/amethyst_cluster"
+            },
+            "materials": {
+                "default": "entity_alphatest_one_sided"
+            },
+            "render_controllers": [
+                "controller.render.block_entity_amethyst_cluster"
+            ],
+            "animations": {
+                "default": "animation.block_entity.default"
+            },
+            "scripts": {
+                "animate": [
+                    "default"
+                ]
+            }
+        }
+    }
+}

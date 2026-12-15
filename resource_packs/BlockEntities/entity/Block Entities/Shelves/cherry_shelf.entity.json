@@ -1,0 +1,30 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "be:cherry_shelf",
+            "geometry": {
+                "default": "geometry.shelf"
+            },
+            "textures": {
+                "default": "textures/blocks/cherry_shelf"
+            },
+            "materials": {
+                "default": "entity"
+            },
+            "render_controllers": [
+                "controller.render.block_entity_shelf"
+            ],
+            "animations": {
+                "default": "animation.block_entity.default",
+                "rotate": "animation.block_entity.rotate.cardinal_direction"
+            },
+            "scripts": {
+                "animate": [
+                    "default",
+                    "rotate"
+                ]
+            }
+        }
+    }
+}

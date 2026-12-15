@@ -1,0 +1,29 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "be:farmland",
+            "geometry": {
+                "default": "geometry.farmland"
+            },
+            "textures": {
+                "dry": "textures/entity/block_entities/full_blocks/farmland_dry",
+                "wet": "textures/entity/block_entities/full_blocks/farmland_wet"
+            },
+            "materials": {
+                "default": "entity"
+            },
+            "render_controllers": [
+                "controller.render.block_entity_farmland"
+            ],
+            "animations": {
+                "default": "animation.block_entity.default"
+            },
+            "scripts": {
+                "animate": [
+                    "default"
+                ]
+            }
+        }
+    }
+}

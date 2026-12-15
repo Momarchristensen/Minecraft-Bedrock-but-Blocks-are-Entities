@@ -1,0 +1,12 @@
+{
+	"format_version": "1.21.0",
+	"minecraft:geometry": [
+		{
+			"description": {
+				"identifier": "geometry.empty",
+				"texture_width": 15,
+				"texture_height": 22
+			}
+		}
+	]
+}

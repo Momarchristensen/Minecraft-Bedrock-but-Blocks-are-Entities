@@ -1,0 +1,28 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "be:brown_mushroom",
+            "geometry": {
+                "default": "geometry.cross"
+            },
+            "textures": {
+                "default": "textures/blocks/mushroom_brown"
+            },
+            "materials": {
+                "default": "entity_alphatest_one_sided"
+            },
+            "render_controllers": [
+                "controller.render.block_entity"
+            ],
+            "animations": {
+                "default": "animation.block_entity.default"
+            },
+            "scripts": {
+                "animate": [
+                    "default"
+                ]
+            }
+        }
+    }
+}

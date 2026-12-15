@@ -1,0 +1,39 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "be:vault",
+            "geometry": {
+                "default": "geometry.block_front_bottom"
+            },
+            "textures": {
+                "ejecting": "textures/entity/block_entities/full_blocks/vault/vault_ejecting",
+                "ejecting_ominous": "textures/entity/block_entities/full_blocks/vault/vault_ejecting_ominous",
+                "inactive": "textures/entity/block_entities/full_blocks/vault/vault_inactive",
+                "inactive_ominous": "textures/entity/block_entities/full_blocks/vault/vault_inactive_ominous",
+                "unlocking": "textures/entity/block_entities/full_blocks/vault/vault_unlocking",
+                "unlocking_ominous": "textures/entity/block_entities/full_blocks/vault/vault_unlocking_ominous",
+                "active": "textures/entity/block_entities/full_blocks/vault/vault_active",
+                "active_ominous": "textures/entity/block_entities/full_blocks/vault/vault_active_ominous"
+            },
+            "materials": {
+                "default": "entity_alphatest"
+            },
+            "render_controllers": [
+                "controller.render.block_entity_vault"
+            ],
+            "animations": {
+                "default": "animation.block_entity.default"
+            },
+            "scripts": {
+                "pre_animation": [
+                    "variable.state = query.property('property:vault_state');",
+                    "variable.ominous = query.property('property:ominous');"
+                ],
+                "animate": [
+                    "default"
+                ]
+            }
+        }
+    }
+}

@@ -1,0 +1,35 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "be:beetroot",
+            "geometry": {
+                "default": "geometry.crop"
+            },
+            "textures": {
+                "stage_0": "textures/blocks/beetroots_stage_0",
+                "stage_1": "textures/blocks/beetroots_stage_0",
+                "stage_2": "textures/blocks/beetroots_stage_1",
+                "stage_3": "textures/blocks/beetroots_stage_1",
+                "stage_4": "textures/blocks/beetroots_stage_2",
+                "stage_5": "textures/blocks/beetroots_stage_2",
+                "stage_6": "textures/blocks/beetroots_stage_2",
+                "stage_7": "textures/blocks/beetroots_stage_3"
+            },
+            "materials": {
+                "default": "entity_alphatest_one_sided"
+            },
+            "render_controllers": [
+                "controller.render.block_entity_crop"
+            ],
+            "animations": {
+                "default": "animation.block_entity.default"
+            },
+            "scripts": {
+                "animate": [
+                    "default"
+                ]
+            }
+        }
+    }
+}

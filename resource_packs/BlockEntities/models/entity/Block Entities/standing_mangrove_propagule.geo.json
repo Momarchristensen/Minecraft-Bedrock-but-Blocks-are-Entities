@@ -1,0 +1,59 @@
+{
+	"format_version": "1.21.0",
+	"minecraft:geometry": [
+		{
+			"description": {
+				"identifier": "geometry.standing_mangrove_propagule",
+				"texture_width": 16,
+				"texture_height": 16,
+				"visible_bounds_width": 3,
+				"visible_bounds_height": 2.5,
+				"visible_bounds_offset": [0, 0.75, 0]
+			},
+			"bones": [
+				{
+					"name": "block",
+					"pivot": [0, 0, 0],
+					"cubes": [
+						{
+							"origin": [-3.5, 9, 0],
+							"size": [7, 6, 0],
+							"pivot": [0, 0, 0],
+							"rotation": [0, -45, 0],
+							"uv": {
+								"south": {"uv": [4, 1], "uv_size": [7, 6]}
+							}
+						},
+						{
+							"origin": [0, 9, -3.5],
+							"size": [0, 6, 7],
+							"pivot": [0, 0, 0],
+							"rotation": [0, -45, 0],
+							"uv": {
+								"east": {"uv": [4, 1], "uv_size": [7, 6]}
+							}
+						},
+						{
+							"origin": [0, 0, -1],
+							"size": [0, 9, 2],
+							"pivot": [0, 0, 0],
+							"rotation": [0, -45, 0],
+							"uv": {
+								"west": {"uv": [7, 7], "uv_size": [2, 9]}
+							}
+						},
+						{
+							"origin": [-1, 0, 0],
+							"size": [2, 9, 0],
+							"pivot": [0, 0, 0],
+							"rotation": [0, -45, 0],
+							"uv": {
+								"north": {"uv": [7, 7], "uv_size": [2, 9]}
+							}
+						}
+					]
+				}
+			]
+		}
+	]
+}

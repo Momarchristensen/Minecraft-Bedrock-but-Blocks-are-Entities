@@ -1,0 +1,28 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "be:cactus",
+            "geometry": {
+                "default": "geometry.cactus"
+            },
+            "textures": {
+                "default": "textures/entity/block_entities/full_blocks/cactus"
+            },
+            "materials": {
+                "default": "entity_alphatest"
+            },
+            "render_controllers": [
+                "controller.render.block_entity"
+            ],
+            "animations": {
+                "default": "animation.block_entity.default"
+            },
+            "scripts": {
+                "animate": [
+                    "default"
+                ]
+            }
+        }
+    }
+}

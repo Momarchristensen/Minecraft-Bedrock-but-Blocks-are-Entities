@@ -1,0 +1,31 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "be:vine",
+            "geometry": {
+                "default": "geometry.block_4_sides"
+            },
+            "textures": {
+                "default": "textures/blocks/vine_carried"
+            },
+            "materials": {
+                "default": "entity_alphatest"
+            },
+            "render_controllers": [
+                "controller.render.block_entity_4_sides"
+            ],
+            "animations": {
+                "default": "animation.block_entity.default"
+            },
+            "scripts": {
+                "pre_animation": [
+                    "variable.direction_bits = query.property('property:vine_direction_bits');"
+                ],
+                "animate": [
+                    "default"
+                ]
+            }
+        }
+    }
+}

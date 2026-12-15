@@ -1,0 +1,53 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "be:enchanting_table",
+            "geometry": {
+                "default": "geometry.enchanting_table"
+            },
+            "textures": {
+                "default": "textures/entity/block_entities/enchanting_table"
+            },
+            "materials": {
+                "default": "entity"
+            },
+            "render_controllers": [
+                "controller.render.block_entity"
+            ],
+            "animations": {
+                "default": "animation.block_entity.default",
+                "book": "animation.block_entity.enchanting_table.book"
+            },
+            "scripts": {
+                "initialize": [
+                    "v.anim_time = 0; v.open_amount = 0; v.yaw = 0; v.target_yaw = 0; v.page_flip = 0; v.page_flip_speed = 0; v.page_flip_target = 0;"
+                ],
+                "pre_animation": [
+                    "v.ticks = q.delta_time * 20;",
+                    "v.player_near = q.property('property:book_open');",
+                    "v.anim_time = v.anim_time + v.ticks;",
+                    "v.open_amount = math.clamp(v.open_amount + (v.player_near ? 0.1 : -0.1) * v.ticks, 0, 1);",
+                    "v.target_yaw = v.player_near ? q.property('property:book_target') : v.target_yaw + 1.146 * v.ticks;",
+                    "v.yaw_diff = v.target_yaw - v.yaw;",
+                    "v.yaw_diff = v.yaw_diff - 360 * math.floor((v.yaw_diff + 180) / 360);",
+                    "v.yaw = v.yaw + v.yaw_diff * (1 - math.pow(0.6, v.ticks));",
+                    "v.flip_chance = v.open_amount < 0.5 ? math.min(v.ticks, 1) : 1 - math.pow(0.975, v.ticks);",
+                    "v.should_flip = v.player_near && math.random(0, 1) < v.flip_chance;",
+                    "v.flip_step = math.die_roll_integer(1, 0, 3) - math.die_roll_integer(1, 0, 3);",
+                    "v.page_flip_target = v.should_flip ? v.page_flip_target + (v.flip_step == 0 ? 1 : v.flip_step) : v.page_flip_target;",
+                    "v.page_flip_goal_speed = math.clamp((v.page_flip_target - v.page_flip) * 0.4, -0.2, 0.2);",
+                    "v.page_flip_speed = v.page_flip_speed + (v.page_flip_goal_speed - v.page_flip_speed) * (1 - math.pow(0.1, v.ticks));",
+                    "v.page_flip = v.page_flip + v.page_flip_speed * v.ticks;",
+                    "v.open_angle = (math.sin(v.anim_time * 1.1459) * 0.1 + 1.25) * v.open_amount * 57.2958;",
+                    "v.page1_progress = math.clamp((v.page_flip + 0.25 - math.floor(v.page_flip + 0.25)) * 1.6 - 0.3, 0, 1);",
+                    "v.page2_progress = math.clamp((v.page_flip + 0.75 - math.floor(v.page_flip + 0.75)) * 1.6 - 0.3, 0, 1);"
+                ],
+                "animate": [
+                    "default",
+                    "book"
+                ]
+            }
+        }
+    }
+}

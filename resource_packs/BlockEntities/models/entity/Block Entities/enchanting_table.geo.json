@@ -1,0 +1,162 @@
+{
+	"format_version": "1.12.0",
+	"minecraft:geometry": [
+		{
+			"description": {
+				"identifier": "geometry.enchanting_table",
+				"texture_width": 64,
+				"texture_height": 64,
+				"visible_bounds_width": 3,
+				"visible_bounds_height": 2.5,
+				"visible_bounds_offset": [0, 0.75, 0]
+			},
+			"bones": [
+				{
+					"name": "block",
+					"pivot": [0, 0, 0],
+					"cubes": [
+						{
+							"origin": [-8, 0, -8],
+							"size": [16, 12, 16],
+							"uv": {
+								"north": {"uv": [0, 0], "uv_size": [16, 12]},
+								"east": {"uv": [0, 0], "uv_size": [16, 12]},
+								"south": {"uv": [0, 0], "uv_size": [16, 12]},
+								"west": {"uv": [0, 0], "uv_size": [16, 12]},
+								"up": {"uv": [16, 28], "uv_size": [-16, -16]},
+								"down": {"uv": [16, 44], "uv_size": [-16, -16]}
+							}
+						}
+					],
+					"locators": {
+						"lead": [0, 8, 0]
+					}
+				},
+				{
+					"name": "book_yaw",
+					"parent": "block",
+					"pivot": [0, 13.6, 0]
+				},
+				{
+					"name": "book_tilt",
+					"parent": "book_yaw",
+					"pivot": [0, 13.6, 0],
+					"rotation": [0, 0, 80]
+				},
+				{
+					"name": "left_lid",
+					"parent": "book_tilt",
+					"pivot": [0, 13.6, -1],
+					"rotation": [0, 180, 0],
+					"cubes": [
+						{
+							"origin": [0, 8.6, -1.005],
+							"size": [6, 10, 0.005],
+							"uv": {
+								"north": {"uv": [22, 0], "uv_size": [-6, 10]},
+								"south": {"uv": [28, 0], "uv_size": [-6, 10]}
+							}
+						}
+					]
+				},
+				{
+					"name": "right_lid",
+					"parent": "book_tilt",
+					"pivot": [0, 13.6, 1],
+					"cubes": [
+						{
+							"origin": [-6, 8.6, 0.995],
+							"size": [6, 10, 0.005],
+							"uv": {
+								"north": {"uv": [38, 0], "uv_size": [-6, 10]},
+								"south": {"uv": [44, 0], "uv_size": [-6, 10]}
+							}
+						}
+					]
+				},
+				{
+					"name": "seam",
+					"parent": "book_tilt",
+					"pivot": [0, 13.6, 0],
+					"rotation": [0, -90, 0],
+					"cubes": [
+						{
+							"origin": [-1, 8.6, 0],
+							"size": [2, 10, 0.005],
+							"uv": {
+								"north": {"uv": [30, 0], "uv_size": [-2, 10]},
+								"south": {"uv": [32, 0], "uv_size": [-2, 10]}
+							}
+						}
+					]
+				},
+				{
+					"name": "left_pages",
+					"parent": "book_tilt",
+					"pivot": [0, 13.6, 0],
+					"cubes": [
+						{
+							"origin": [-5, 9.6, -0.99],
+							"size": [5, 8, 1],
+							"uv": {
+								"east": {"uv": [23, 11], "uv_size": [-1, 8]},
+								"south": {"uv": [28, 19], "uv_size": [-5, -8]},
+								"west": {"uv": [17, 11], "uv_size": [-1, 8]},
+								"up": {"uv": [22, 10], "uv_size": [-5, 1]},
+								"down": {"uv": [27, 10], "uv_size": [-5, 1]}
+							}
+						}
+					]
+				},
+				{
+					"name": "right_pages",
+					"parent": "book_tilt",
+					"pivot": [0, 13.6, 0],
+					"cubes": [
+						{
+							"origin": [-5, 9.6, -0.01],
+							"size": [5, 8, 1],
+							"uv": {
+								"north": {"uv": [34, 19], "uv_size": [-5, -8]},
+								"east": {"uv": [35, 11], "uv_size": [-1, 8]},
+								"west": {"uv": [29, 11], "uv_size": [-1, 8]},
+								"up": {"uv": [34, 10], "uv_size": [-5, 1]},
+								"down": {"uv": [39, 10], "uv_size": [-5, 1]}
+							}
+						}
+					]
+				},
+				{
+					"name": "flip_page1",
+					"parent": "book_tilt",
+					"pivot": [0, 13.6, 0],
+					"cubes": [
+						{
+							"origin": [-5, 9.6, 0],
+							"size": [5, 8, 0.005],
+							"uv": {
+								"north": {"uv": [45, 18], "uv_size": [-5, -8]},
+								"south": {"uv": [50, 18], "uv_size": [-5, -8]}
+							}
+						}
+					]
+				},
+				{
+					"name": "flip_page2",
+					"parent": "book_tilt",
+					"pivot": [0, 13.6, 0],
+					"cubes": [
+						{
+							"origin": [-5, 9.6, 0],
+							"size": [5, 8, 0.005],
+							"uv": {
+								"north": {"uv": [45, 18], "uv_size": [-5, -8]},
+								"south": {"uv": [50, 18], "uv_size": [-5, -8]}
+							}
+						}
+					]
+				}
+			]
+		}
+	]
+}

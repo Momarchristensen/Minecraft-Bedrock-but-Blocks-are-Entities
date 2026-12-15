@@ -1,0 +1,31 @@
+{
+  "name": "block-entities",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "build": "node build.mjs",
+    "watch": "node build.mjs --watch",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@bedrock-apis/env-types": "^1.1.0-rc",
+    "@minecraft/server": "^2.13.0-beta.1.26.70-stable",
+    "@minecraft/server-ui": "^2.5.0-beta.1.26.70-stable"
+  },
+  "devDependencies": {
+    "@stylistic/eslint-plugin": "^6.1.0",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.17.0",
+    "eslint-import-resolver-typescript": "^4.4.6",
+    "eslint-plugin-import-newlines": "^2.1.0",
+    "eslint-plugin-import-x": "^4.20.2",
+    "eslint-plugin-unused-imports": "^4.4.1",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.76.0"
+  }
+}

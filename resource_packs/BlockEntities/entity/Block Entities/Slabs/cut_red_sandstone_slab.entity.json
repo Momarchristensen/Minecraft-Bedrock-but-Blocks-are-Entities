@@ -1,0 +1,28 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "be:cut_red_sandstone_slab",
+            "geometry": {
+                "default": "geometry.slab_side"
+            },
+            "textures": {
+                "default": "textures/entity/block_entities/full_blocks/cut_red_sandstone"
+            },
+            "materials": {
+                "default": "entity"
+            },
+            "render_controllers": [
+                "controller.render.block_entity_slab"
+            ],
+            "animations": {
+                "default": "animation.block_entity.default"
+            },
+            "scripts": {
+                "animate": [
+                    "default"
+                ]
+            }
+        }
+    }
+}

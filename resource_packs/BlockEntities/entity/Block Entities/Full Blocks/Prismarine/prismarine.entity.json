@@ -1,0 +1,28 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "be:prismarine",
+            "geometry": {
+                "default": "geometry.block_same"
+            },
+            "textures": {
+                "default": "textures/entity/block_entities/full_blocks/prismarine"
+            },
+            "materials": {
+                "default": "entity_animated"
+            },
+            "render_controllers": [
+                "controller.render.block_entity_prismarine"
+            ],
+            "animations": {
+                "default": "animation.block_entity.default"
+            },
+            "scripts": {
+                "animate": [
+                    "default"
+                ]
+            }
+        }
+    }
+}

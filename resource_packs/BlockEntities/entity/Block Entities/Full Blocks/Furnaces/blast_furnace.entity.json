@@ -1,0 +1,28 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "be:blast_furnace",
+            "geometry": {
+                "default": "geometry.block_front"
+            },
+            "textures": {
+                "default": "textures/entity/block_entities/full_blocks/furnaces/blast_furnace"
+            },
+            "materials": {
+                "default": "entity"
+            },
+            "render_controllers": [
+                "controller.render.block_entity_front"
+            ],
+            "animations": {
+                "default": "animation.block_entity.default"
+            },
+            "scripts": {
+                "animate": [
+                    "default"
+                ]
+            }
+        }
+    }
+}

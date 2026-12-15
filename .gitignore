@@ -1,0 +1,17 @@
+# Minecraft world save data
+/db/
+/level.dat
+/level.dat_old
+/levelname.txt
+/world_behavior_packs.json
+/world_resource_packs.json
+/world_icon.jpeg
+
+# Local tooling and dependencies
+/node_modules/
+/.vscode/
+/.AddCompLib/
+
+# Local archives and generated utility output
+/src.zip
+/Python Scripts/output/

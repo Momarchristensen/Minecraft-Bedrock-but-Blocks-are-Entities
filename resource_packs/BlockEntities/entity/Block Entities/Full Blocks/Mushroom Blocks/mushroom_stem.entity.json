@@ -1,0 +1,29 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "be:mushroom_stem",
+            "geometry": {
+                "default": "geometry.block_sides"
+            },
+            "textures": {
+                "top_bottom": "textures/entity/block_entities/full_blocks/mushroom_stem_top_bottom",
+                "default": "textures/entity/block_entities/full_blocks/mushroom_stem"
+            },
+            "materials": {
+                "default": "entity"
+            },
+            "render_controllers": [
+                "controller.render.block_entity_mushroom_stem"
+            ],
+            "animations": {
+                "default": "animation.block_entity.default"
+            },
+            "scripts": {
+                "animate": [
+                    "default"
+                ]
+            }
+        }
+    }
+}

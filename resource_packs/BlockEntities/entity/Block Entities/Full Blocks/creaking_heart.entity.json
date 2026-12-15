@@ -1,0 +1,30 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "be:creaking_heart",
+            "geometry": {
+                "default": "geometry.pillar"
+            },
+            "textures": {
+                "inactive": "textures/entity/block_entities/full_blocks/creaking_heart/creaking_heart_inactive",
+                "dormant": "textures/entity/block_entities/full_blocks/creaking_heart/creaking_heart_dormant",
+                "active": "textures/entity/block_entities/full_blocks/creaking_heart/creaking_heart_active"
+            },
+            "materials": {
+                "default": "entity"
+            },
+            "render_controllers": [
+                "controller.render.block_entity_creaking_heart"
+            ],
+            "animations": {
+                "default": "animation.block_entity.default"
+            },
+            "scripts": {
+                "animate": [
+                    "default"
+                ]
+            }
+        }
+    }
+}

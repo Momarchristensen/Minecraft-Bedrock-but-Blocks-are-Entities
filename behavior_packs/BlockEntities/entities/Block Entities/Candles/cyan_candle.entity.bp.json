@@ -1,0 +1,116 @@
+{
+    "format_version": "1.26.70",
+    "minecraft:entity": {
+        "description": {
+            "identifier": "be:cyan_candle",
+            "is_spawnable": false,
+            "is_summonable": true,
+            "is_experimental": false,
+            "properties": {
+                "property:candles": {
+                    "client_sync": true,
+                    "type": "int",
+                    "range": [
+                        0,
+                        3
+                    ],
+                    "default": 0
+                },
+                "property:lit": {
+                    "client_sync": true,
+                    "type": "bool",
+                    "default": false
+                }
+            }
+        },
+        "components": {
+            "minecraft:health": {
+                "value": 1,
+                "max": 1
+            },
+            "minecraft:physics": {
+                "has_collision": true,
+                "has_gravity": true
+            },
+            "minecraft:is_collidable": {},
+            "minecraft:collision_box": {
+                "width": 0.125,
+                "height": 0.375
+            },
+            "minecraft:type_family": {
+                "family": [
+                    "block_entity",
+                    "candle"
+                ]
+            },
+            "minecraft:movement": {
+                "value": 0.25
+            },
+            "minecraft:can_climb": {},
+            "minecraft:leashable": {},
+            "minecraft:balloonable": {
+                "mass": 0.75
+            },
+            "minecraft:pushable_by_block": {},
+            "minecraft:conditional_bandwidth_optimization": {},
+            "minecraft:body_rotation_blocked": {},
+            "minecraft:fire_immune": {}
+        },
+        "component_groups": {
+            "alive": {
+                "minecraft:behavior.float": {
+                    "priority": 0
+                },
+                "minecraft:behavior.panic": {
+                    "priority": 1,
+                    "speed_multiplier": 1.25
+                },
+                "minecraft:behavior.random_stroll": {
+                    "priority": 7,
+                    "speed_multiplier": 0.8
+                },
+                "minecraft:navigation.walk": {
+                    "can_path_over_water": true,
+                    "avoid_water": true
+                },
+                "minecraft:movement.basic": {},
+                "minecraft:jump.static": {}
+            },
+            "candles_0": {
+                "minecraft:collision_box": {
+                    "width": 0.125,
+                    "height": 0.375
+                }
+            },
+            "candles_1_3": {
+                "minecraft:collision_box": {
+                    "width": 0.375,
+                    "height": 0.375
+                }
+            }
+        },
+        "events": {
+            "alive": {
+                "add": {
+                    "component_groups": [
+                        "alive"
+                    ]
+                }
+            },
+            "candles_0": {
+                "add": {
+                    "component_groups": [
+                        "candles_0"
+                    ]
+                }
+            },
+            "candles_1_3": {
+                "add": {
+                    "component_groups": [
+                        "candles_1_3"
+                    ]
+                }
+            }
+        }
+    }
+}

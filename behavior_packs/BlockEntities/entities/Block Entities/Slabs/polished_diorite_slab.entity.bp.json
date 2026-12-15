@@ -1,0 +1,121 @@
+{
+    "format_version": "1.26.70",
+    "minecraft:entity": {
+        "description": {
+            "identifier": "be:polished_diorite_slab",
+            "is_spawnable": false,
+            "is_summonable": true,
+            "is_experimental": false,
+            "properties": {
+                "property:vertical_half": {
+                    "client_sync": true,
+                    "type": "enum",
+                    "values": [
+                        "bottom",
+                        "top"
+                    ],
+                    "default": "bottom"
+                }
+            }
+        },
+        "components": {
+            "minecraft:health": {
+                "value": 7.5,
+                "max": 7.5
+            },
+            "minecraft:physics": {
+                "has_collision": true,
+                "has_gravity": true
+            },
+            "minecraft:is_collidable": {},
+            "minecraft:collision_box": {
+                "height": 0.5,
+                "width": 1
+            },
+            "minecraft:type_family": {
+                "family": [
+                    "block_entity",
+                    "slab"
+                ]
+            },
+            "minecraft:movement": {
+                "value": 0.25
+            },
+            "minecraft:can_climb": {},
+            "minecraft:leashable": {},
+            "minecraft:balloonable": {
+                "mass": 0.75
+            },
+            "minecraft:pushable_by_block": {},
+            "minecraft:conditional_bandwidth_optimization": {},
+            "minecraft:body_rotation_blocked": {},
+            "minecraft:fire_immune": {}
+        },
+        "component_groups": {
+            "alive": {
+                "minecraft:behavior.float": {
+                    "priority": 0
+                },
+                "minecraft:behavior.panic": {
+                    "priority": 1,
+                    "speed_multiplier": 1.25
+                },
+                "minecraft:behavior.random_stroll": {
+                    "priority": 7,
+                    "speed_multiplier": 0.8
+                },
+                "minecraft:navigation.walk": {
+                    "can_path_over_water": true,
+                    "avoid_water": true
+                },
+                "minecraft:movement.basic": {},
+                "minecraft:jump.static": {}
+            },
+            "top_half": {
+                "minecraft:collision_box": {
+                    "height": 1,
+                    "width": 1
+                }
+            },
+            "bottom_half": {
+                "minecraft:collision_box": {
+                    "height": 0.5,
+                    "width": 1
+                }
+            }
+        },
+        "events": {
+            "top_half": {
+                "add": {
+                    "component_groups": [
+                        "top_half"
+                    ]
+                },
+                "remove": {
+                    "component_groups": [
+                        "bottom_half"
+                    ]
+                }
+            },
+            "bottom_half": {
+                "add": {
+                    "component_groups": [
+                        "bottom_half"
+                    ]
+                },
+                "remove": {
+                    "component_groups": [
+                        "top_half"
+                    ]
+                }
+            },
+            "alive": {
+                "add": {
+                    "component_groups": [
+                        "alive"
+                    ]
+                }
+            }
+        }
+    }
+}

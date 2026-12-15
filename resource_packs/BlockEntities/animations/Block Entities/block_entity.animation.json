@@ -1,0 +1,197 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.block_entity.default": {
+			"loop": "hold_on_last_frame",
+			"bones": {
+				"block": {
+					"rotation": [
+						0,
+						"-query.body_y_rotation + 180",
+						0
+					],
+					"position": [
+						0,
+						-0.1,
+						0
+					]
+				}
+			}
+		},
+		"animation.block_entity.fence_gate.wall": {
+			"loop": "hold_on_last_frame",
+			"bones": {
+				"block": {
+					"position": [
+						0,
+						-3,
+						0
+					]
+				}
+			}
+		},
+		"animation.block_entity.trapdoor.rotate": {
+			"loop": true,
+			"bones": {
+				"block": {
+					"rotation": [
+						0,
+						"query.property('property:direction') <= 1 ? query.property('property:direction') == 0 ? -90 : 90 : query.property('property:direction') == 2 ? 0 : 180",
+						0
+					]
+				}
+			}
+		},
+		"animation.block_entity.ladder.rotate": {
+			"loop": true,
+			"bones": {
+				"block": {
+					"rotation": [
+						0,
+						"query.property('property:facing_direction') <= 3 ? query.property('property:facing_direction') == 2 ? 0 : 180 : query.property('property:facing_direction') == 4 ? -90 : 90",
+						0
+					]
+				}
+			}
+		},
+		"animation.block_entity.rotate.cardinal_direction": {
+			"loop": "hold_on_last_frame",
+			"bones": {
+				"block": {
+					"rotation": [
+						0,
+						"query.property('property:cardinal_direction') == 'north' ? 0 : query.property('property:cardinal_direction') == 'east' ? 90 : query.property('property:cardinal_direction') == 'south' ? 180 : -90",
+						0
+					]
+				}
+			}
+		},
+		"animation.block_entity.small_dripleaf.rotate": {
+			"loop": true,
+			"bones": {
+				"stem": {
+					"rotation": [
+						0,
+						"query.property('property:cardinal_direction') == 'north' ? 0 : query.property('property:cardinal_direction') == 'east' ? -90 : query.property('property:cardinal_direction') == 'south' ? 180 : 90",
+						0
+					]
+				}
+			}
+		},
+		"animation.block_entity.rotate.direction": {
+			"loop": "hold_on_last_frame",
+			"bones": {
+				"block": {
+					"rotation": [
+						0,
+						"query.property('property:direction') == 2 ? 0 : query.property('property:direction') == 3 ? 90 : query.property('property:direction') == 0 ? 180 : -90",
+						0
+					]
+				}
+			}
+		},
+		"animation.block_entity.campfire.rotate": {
+			"loop": "hold_on_last_frame",
+			"bones": {
+				"block": {
+					"rotation": [
+						0,
+						"query.property('property:cardinal_direction') == 'south' || query.property('property:cardinal_direction') == 'west' ? 180 : 0",
+						0
+					]
+				}
+			}
+		},
+		"animation.block_entity.grindstone.rotate": {
+			"loop": "hold_on_last_frame",
+			"bones": {
+				"block": {
+					"rotation": [
+						0,
+						"query.property('property:direction') <= 1 ? 180 : 0",
+						0
+					]
+				}
+			}
+		},
+		"animation.block_entity.enchanting_table.book": {
+			"loop": "hold_on_last_frame",
+			"bones": {
+				"book_yaw": {
+					"rotation": [
+						0,
+						"v.yaw",
+						0
+					],
+					"position": [
+						0,
+						"math.sin(v.anim_time * 5.7296) * 0.16",
+						0
+					]
+				},
+				"left_lid": {
+					"rotation": [
+						0,
+						"-v.open_angle",
+						0
+					]
+				},
+				"right_lid": {
+					"rotation": [
+						0,
+						"v.open_angle",
+						0
+					]
+				},
+				"left_pages": {
+					"rotation": [
+						0,
+						"-v.open_angle",
+						0
+					],
+					"position": [
+						"-math.sin(v.open_angle)",
+						0,
+						0
+					]
+				},
+				"right_pages": {
+					"rotation": [
+						0,
+						"v.open_angle",
+						0
+					],
+					"position": [
+						"-math.sin(v.open_angle)",
+						0,
+						0
+					]
+				},
+				"flip_page1": {
+					"rotation": [
+						0,
+						"v.open_angle * 2 * v.page1_progress - v.open_angle",
+						0
+					],
+					"position": [
+						"-math.sin(v.open_angle)",
+						0,
+						0
+					]
+				},
+				"flip_page2": {
+					"rotation": [
+						0,
+						"v.open_angle * 2 * v.page2_progress - v.open_angle",
+						0
+					],
+					"position": [
+						"-math.sin(v.open_angle)",
+						0,
+						0
+					]
+				}
+			}
+		}
+	}
+}

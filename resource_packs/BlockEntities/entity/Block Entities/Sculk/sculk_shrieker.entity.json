@@ -1,0 +1,32 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "be:sculk_shrieker",
+            "geometry": {
+                "default": "geometry.sculk_shrieker"
+            },
+            "textures": {
+                "normal": "textures/entity/block_entities/sculk/sculk_shrieker",
+                "can_summon": "textures/entity/block_entities/sculk/sculk_shrieker_can_summon"
+            },
+            "materials": {
+                "default": "entity_alphatest_animated"
+            },
+            "render_controllers": [
+                "controller.render.block_entity_sculk_shrieker"
+            ],
+            "animations": {
+                "default": "animation.block_entity.default"
+            },
+            "scripts": {
+                "pre_animation": [
+                    "variable.frame_count = query.property('property:can_summon') ? 51 : 91;"
+                ],
+                "animate": [
+                    "default"
+                ]
+            }
+        }
+    }
+}

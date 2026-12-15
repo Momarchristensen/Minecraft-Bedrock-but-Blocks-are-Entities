@@ -1,0 +1,28 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "be:open_eyeblossom",
+            "geometry": {
+                "default": "geometry.cross"
+            },
+            "textures": {
+                "default": "textures/entity/block_entities/plants/open_eyeblossom"
+            },
+            "materials": {
+                "default": "entity_emissive_alpha_one_sided"
+            },
+            "render_controllers": [
+                "controller.render.block_entity"
+            ],
+            "animations": {
+                "default": "animation.block_entity.default"
+            },
+            "scripts": {
+                "animate": [
+                    "default"
+                ]
+            }
+        }
+    }
+}

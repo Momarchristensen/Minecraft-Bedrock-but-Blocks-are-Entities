@@ -1,0 +1,33 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "be:big_dripleaf",
+            "geometry": {
+                "default": "geometry.big_dripleaf"
+            },
+            "textures": {
+                "default": "textures/entity/block_entities/plants/big_dripleaf"
+            },
+            "materials": {
+                "default": "entity_alphatest"
+            },
+            "render_controllers": [
+                "controller.render.block_entity_big_dripleaf"
+            ],
+            "animations": {
+                "default": "animation.block_entity.default"
+            },
+            "scripts": {
+                "pre_animation": [
+                    "variable.is_head = query.property('property:big_dripleaf_head');",
+                    "variable.cardinal_direction = query.property('property:cardinal_direction');",
+                    "variable.tilt = query.property('property:big_dripleaf_tilt');"
+                ],
+                "animate": [
+                    "default"
+                ]
+            }
+        }
+    }
+}

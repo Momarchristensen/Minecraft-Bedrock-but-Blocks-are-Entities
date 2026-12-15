@@ -1,0 +1,30 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "be:sculk_catalyst",
+            "geometry": {
+                "default": "geometry.block_top_bottom"
+            },
+            "textures": {
+                "normal": "textures/entity/block_entities/sculk/sculk_catalyst",
+                "bloom": "textures/entity/block_entities/sculk/sculk_catalyst_bloom"
+            },
+            "materials": {
+                "normal": "entity",
+                "bloom": "entity_animated"
+            },
+            "render_controllers": [
+                "controller.render.block_entity_sculk_catalyst"
+            ],
+            "animations": {
+                "default": "animation.block_entity.default"
+            },
+            "scripts": {
+                "animate": [
+                    "default"
+                ]
+            }
+        }
+    }
+}

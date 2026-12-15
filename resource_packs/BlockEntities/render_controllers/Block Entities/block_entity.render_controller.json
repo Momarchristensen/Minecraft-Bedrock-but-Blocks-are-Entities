@@ -1,0 +1,1646 @@
+{
+    "format_version": "1.10.0",
+    "render_controllers": {
+        "controller.render.block_entity": {
+            "textures": [
+                "texture.default"
+            ],
+            "geometry": "geometry.default",
+            "materials": [
+                {
+                    "*": "material.default"
+                }
+            ],
+            "filter_lighting": true
+        },
+        "controller.render.block_entity_prismarine": {
+            "textures": [
+                "texture.default"
+            ],
+            "geometry": "geometry.default",
+            "materials": [
+                {
+                    "*": "material.default"
+                }
+            ],
+            "uv_anim": {
+                "scale": [
+                    1,
+                    "1 / 331"
+                ],
+                "offset": [
+                    0,
+                    "Math.mod(Math.floor(query.life_time * 1), 331) / 331"
+                ]
+            },
+            "filter_lighting": true
+        },
+        "controller.render.block_entity_respawn_anchor": {
+            "arrays": {
+                "textures": {
+                    "Array.charge_textures": [
+                        "texture.charge_0",
+                        "texture.charge_1",
+                        "texture.charge_2",
+                        "texture.charge_3",
+                        "texture.charge_4"
+                    ]
+                }
+            },
+            "textures": [
+                "Array.charge_textures[query.property('property:respawn_anchor_charge')]"
+            ],
+            "geometry": "geometry.default",
+            "materials": [
+                {
+                    "*": "query.property('property:respawn_anchor_charge') > 0 ? material.animated : material.default"
+                }
+            ],
+            "uv_anim": {
+                "scale": [
+                    1,
+                    "1 / 65"
+                ],
+                "offset": [
+                    0,
+                    "Math.mod(Math.floor(query.life_time * 30), 65) / 65"
+                ]
+            },
+            "filter_lighting": true
+        },
+        "controller.render.block_entity_glow": {
+            "textures": [
+                "texture.default"
+            ],
+            "geometry": "geometry.default",
+            "materials": [
+                {
+                    "*": "material.default"
+                }
+            ],
+            "filter_lighting": true,
+            "ignore_lighting": true
+        },
+        "controller.render.block_entity_door": {
+            "textures": [
+                "texture.default"
+            ],
+            "geometry": "geometry.default",
+            "materials": [
+                {
+                    "*": "material.default"
+                }
+            ],
+            "part_visibility": [
+                {
+                    "north_closed_normal": "query.property('property:cardinal_direction') == 'north' && !query.property('property:open_bit') && !query.property('property:door_hinge_bit')",
+                    "north_closed_reversed": "query.property('property:cardinal_direction') == 'north' && !query.property('property:open_bit') && query.property('property:door_hinge_bit')",
+                    "north_open_normal": "query.property('property:cardinal_direction') == 'north' && query.property('property:open_bit') && !query.property('property:door_hinge_bit')",
+                    "north_open_reversed": "query.property('property:cardinal_direction') == 'north' && query.property('property:open_bit') && query.property('property:door_hinge_bit')",
+                    "east_closed_normal": "query.property('property:cardinal_direction') == 'east' && !query.property('property:open_bit') && !query.property('property:door_hinge_bit')",
+                    "east_closed_reversed": "query.property('property:cardinal_direction') == 'east' && !query.property('property:open_bit') && query.property('property:door_hinge_bit')",
+                    "east_open_normal": "query.property('property:cardinal_direction') == 'east' && query.property('property:open_bit') && !query.property('property:door_hinge_bit')",
+                    "east_open_reversed": "query.property('property:cardinal_direction') == 'east' && query.property('property:open_bit') && query.property('property:door_hinge_bit')",
+                    "south_closed_normal": "query.property('property:cardinal_direction') == 'south' && !query.property('property:open_bit') && !query.property('property:door_hinge_bit')",
+                    "south_closed_reversed": "query.property('property:cardinal_direction') == 'south' && !query.property('property:open_bit') && query.property('property:door_hinge_bit')",
+                    "south_open_normal": "query.property('property:cardinal_direction') == 'south' && query.property('property:open_bit') && !query.property('property:door_hinge_bit')",
+                    "south_open_reversed": "query.property('property:cardinal_direction') == 'south' && query.property('property:open_bit') && query.property('property:door_hinge_bit')",
+                    "west_closed_normal": "query.property('property:cardinal_direction') == 'west' && !query.property('property:open_bit') && !query.property('property:door_hinge_bit')",
+                    "west_closed_reversed": "query.property('property:cardinal_direction') == 'west' && !query.property('property:open_bit') && query.property('property:door_hinge_bit')",
+                    "west_open_normal": "query.property('property:cardinal_direction') == 'west' && query.property('property:open_bit') && !query.property('property:door_hinge_bit')",
+                    "west_open_reversed": "query.property('property:cardinal_direction') == 'west' && query.property('property:open_bit') && query.property('property:door_hinge_bit')"
+                }
+            ],
+            "filter_lighting": true
+        },
+        "controller.render.block_entity_fence_gate": {
+            "textures": [
+                "texture.default"
+            ],
+            "geometry": "(query.property('property:cardinal_direction') == 'north' || query.property('property:cardinal_direction') == 'south') ? geometry.ns : geometry.ew",
+            "materials": [
+                {
+                    "*": "material.default"
+                }
+            ],
+            "part_visibility": [
+                {
+                    "*": true
+                },
+                {
+                    "closed": "!query.property('property:open_bit')"
+                },
+                {
+                    "open_forward": "query.property('property:open_bit') && (query.property('property:cardinal_direction') == 'north' || query.property('property:cardinal_direction') == 'east')"
+                },
+                {
+                    "open_backward": "query.property('property:open_bit') && (query.property('property:cardinal_direction') == 'south' || query.property('property:cardinal_direction') == 'west')"
+                }
+            ],
+            "filter_lighting": true
+        },
+        "controller.render.block_entity_wall": {
+            "textures": [
+                "texture.default"
+            ],
+            "geometry": "geometry.default",
+            "materials": [
+                {
+                    "*": "material.default"
+                }
+            ],
+            "uv_anim": {
+                "scale": [
+                    1,
+                    "1 / 331"
+                ],
+                "offset": [
+                    0,
+                    "Math.mod(Math.floor(query.life_time * 1), 331) / 331"
+                ]
+            },
+            "part_visibility": [
+                {
+                    "post": "query.property('property:wall_post_bit')"
+                },
+                {
+                    "north_short": "variable.north == 'short' && variable.no_post == 'none'"
+                },
+                {
+                    "east_short": "variable.east == 'short' && variable.no_post == 'none'"
+                },
+                {
+                    "south_short": "variable.south == 'short' && variable.no_post == 'none'"
+                },
+                {
+                    "west_short": "variable.west == 'short' && variable.no_post == 'none'"
+                },
+                {
+                    "north_long": "variable.north == 'tall' && variable.no_post == 'none'"
+                },
+                {
+                    "east_long": "variable.east == 'tall' && variable.no_post == 'none'"
+                },
+                {
+                    "south_long": "variable.south == 'tall' && variable.no_post == 'none'"
+                },
+                {
+                    "west_long": "variable.west == 'tall' && variable.no_post == 'none'"
+                },
+                {
+                    "no_post_short_ns": "variable.no_post == 'ns' && variable.north == 'short'"
+                },
+                {
+                    "no_post_short_ew": "variable.no_post == 'ew' && variable.east == 'short'"
+                },
+                {
+                    "no_post_long_ns": "variable.no_post == 'ns' && variable.north == 'tall'"
+                },
+                {
+                    "no_post_long_ew": "variable.no_post == 'ew' && variable.east == 'tall'"
+                }
+            ],
+            "filter_lighting": true
+        },
+        "controller.render.block_entity_stairs": {
+            "textures": [
+                "texture.default"
+            ],
+            "geometry": "geometry.default",
+            "materials": [
+                {
+                    "*": "material.default"
+                }
+            ],
+            "uv_anim": {
+                "scale": [
+                    1,
+                    "1 / 331"
+                ],
+                "offset": [
+                    0,
+                    "Math.mod(Math.floor(query.life_time * 1), 331) / 331"
+                ]
+            },
+            "part_visibility": [
+                {
+                    "up": "!query.property('property:upside_down_bit')",
+                    "up_front_left": "!query.property('property:upside_down_bit') && math.abs((variable.direction == 'north' || (variable.direction == 'east' && variable.left_side) || (variable.direction == 'south' && variable.right_side) || variable.direction == 'west') - variable.inverted)",
+                    "up_front_right": "!query.property('property:upside_down_bit') && math.abs((variable.direction == 'north' || variable.direction == 'east' || (variable.direction == 'south' && variable.left_side) || (variable.direction == 'west' && variable.right_side)) - variable.inverted)",
+                    "up_back_left": "!query.property('property:upside_down_bit') && math.abs(((variable.direction == 'north' && variable.left_side) || (variable.direction == 'east' && variable.right_side) || variable.direction == 'south' || variable.direction == 'west') - variable.inverted)",
+                    "up_back_right": "!query.property('property:upside_down_bit') && math.abs(((variable.direction == 'north' && variable.right_side) || variable.direction == 'east' || variable.direction == 'south' || (variable.direction == 'west' && variable.left_side)) - variable.inverted)",
+                    "down": "query.property('property:upside_down_bit')",
+                    "down_front_left": "query.property('property:upside_down_bit') && math.abs((variable.direction == 'north' || (variable.direction == 'east' && variable.left_side) || (variable.direction == 'south' && variable.right_side) || variable.direction == 'west') - variable.inverted)",
+                    "down_front_right": "query.property('property:upside_down_bit') && math.abs((variable.direction == 'north' || variable.direction == 'east' || (variable.direction == 'south' && variable.left_side) || (variable.direction == 'west' && variable.right_side)) - variable.inverted)",
+                    "down_back_left": "query.property('property:upside_down_bit') && math.abs(((variable.direction == 'north' && variable.left_side) || (variable.direction == 'east' && variable.right_side) || variable.direction == 'south' || variable.direction == 'west') - variable.inverted)",
+                    "down_back_right": "query.property('property:upside_down_bit') && math.abs(((variable.direction == 'north' && variable.right_side) || variable.direction == 'east' || variable.direction == 'south' || (variable.direction == 'west' && variable.left_side)) - variable.inverted)"
+                }
+            ],
+            "filter_lighting": true
+        },
+        "controller.render.block_entity_trapdoor": {
+            "textures": [
+                "texture.default"
+            ],
+            "geometry": "geometry.default",
+            "materials": [
+                {
+                    "*": "material.default"
+                }
+            ],
+            "part_visibility": [
+                {
+                    "bottom_closed": "!query.property('property:open_bit') && !query.property('property:upside_down_bit')"
+                },
+                {
+                    "bottom_open": "query.property('property:open_bit') && !query.property('property:upside_down_bit')"
+                },
+                {
+                    "top_closed": "!query.property('property:open_bit') && query.property('property:upside_down_bit')"
+                },
+                {
+                    "top_open": "query.property('property:open_bit') && query.property('property:upside_down_bit')"
+                }
+            ],
+            "filter_lighting": true
+        },
+        "controller.render.block_entity_scaffolding": {
+            "textures": [
+                "texture.default"
+            ],
+            "geometry": "geometry.default",
+            "materials": [
+                {
+                    "*": "material.default"
+                }
+            ],
+            "part_visibility": [
+                {
+                    "not_grounded": "!query.property('property:grounded')"
+                }
+            ],
+            "filter_lighting": true
+        },
+        "controller.render.block_entity_slab": {
+            "textures": [
+                "texture.default"
+            ],
+            "geometry": "geometry.default",
+            "materials": [
+                {
+                    "*": "material.default"
+                }
+            ],
+            "uv_anim": {
+                "scale": [
+                    1,
+                    "1 / 331"
+                ],
+                "offset": [
+                    0,
+                    "Math.mod(Math.floor(query.life_time * 1), 331) / 331"
+                ]
+            },
+            "part_visibility": [
+                {
+                    "top": "query.property('property:vertical_half') == 'top'",
+                    "bottom": "query.property('property:vertical_half') == 'bottom'"
+                }
+            ],
+            "filter_lighting": true
+        },
+        "controller.render.block_entity_copper_bulb": {
+            "textures": [
+                "query.property('property:powered_bit') ? texture.powered : texture.normal"
+            ],
+            "geometry": "geometry.default",
+            "materials": [
+                {
+                    "*": "material.default"
+                }
+            ],
+            "filter_lighting": true,
+            "ignore_lighting": false
+        },
+        "controller.render.block_entity_copper_bulb_lit": {
+            "textures": [
+                "query.property('property:powered_bit') ? texture.lit_powered : texture.lit"
+            ],
+            "geometry": "geometry.default",
+            "materials": [
+                {
+                    "*": "material.default"
+                }
+            ],
+            "filter_lighting": true,
+            "ignore_lighting": true
+        },
+        "controller.render.block_entity_pillar": {
+            "textures": [
+                "texture.default"
+            ],
+            "geometry": "geometry.default",
+            "materials": [
+                {
+                    "*": "material.default"
+                }
+            ],
+            "uv_anim": {
+                "scale": [
+                    1,
+                    "1 / 116"
+                ],
+                "offset": [
+                    0,
+                    "Math.mod(Math.floor(query.life_time * 15), 116) / 116"
+                ]
+            },
+            "part_visibility": [
+                {
+                    "x": "query.property('property:pillar_axis') == 'x'",
+                    "y": "query.property('property:pillar_axis') == 'y'",
+                    "z": "query.property('property:pillar_axis') == 'z'"
+                }
+            ],
+            "filter_lighting": true
+        },
+        "controller.render.block_entity_glazed_terracotta": {
+            "textures": [
+                "texture.default"
+            ],
+            "geometry": "geometry.default",
+            "materials": [
+                {
+                    "*": "material.default"
+                }
+            ],
+            "part_visibility": [
+                {
+                    "default": "query.property('property:facing_direction') <= 1",
+                    "north": "query.property('property:facing_direction') == 2",
+                    "east": "query.property('property:facing_direction') == 5",
+                    "south": "query.property('property:facing_direction') == 3",
+                    "west": "query.property('property:facing_direction') == 4"
+                }
+            ],
+            "filter_lighting": true
+        },
+        "controller.render.block_entity_farmland": {
+            "textures": [
+                "query.property('property:moisturized_amount') == 0 ? texture.dry : texture.wet"
+            ],
+            "geometry": "geometry.default",
+            "materials": [
+                {
+                    "*": "material.default"
+                }
+            ],
+            "filter_lighting": true
+        },
+        "controller.render.block_entity_mangrove_propagule": {
+            "textures": [
+                "query.property('property:hanging') ? texture.hanging : texture.standing"
+            ],
+            "geometry": "query.property('property:hanging') ? geometry.hanging : geometry.standing",
+            "materials": [
+                {
+                    "*": "material.default"
+                }
+            ],
+            "part_visibility": [
+                {
+                    "stage_1_4": "query.property('property:propagule_stage') >= 1",
+                    "stage_2": "query.property('property:propagule_stage') == 2",
+                    "stage_3_4": "query.property('property:propagule_stage') >= 3"
+                }
+            ],
+            "filter_lighting": true
+        },
+        "controller.render.block_entity_bee_nest": {
+            "textures": [
+                "query.property('property:honey_level') < 5 ? texture.empty : texture.filled"
+            ],
+            "geometry": "geometry.default",
+            "materials": [
+                {
+                    "*": "material.default"
+                }
+            ],
+            "part_visibility": [
+                {
+                    "north": "query.property('property:direction') == 2",
+                    "east": "query.property('property:direction') == 3",
+                    "south": "query.property('property:direction') == 0",
+                    "west": "query.property('property:direction') == 1"
+                }
+            ],
+            "filter_lighting": true
+        },
+        "controller.render.block_entity_crop": {
+            "arrays": {
+                "textures": {
+                    "Array.stage_textures": [
+                        "texture.stage_0",
+                        "texture.stage_1",
+                        "texture.stage_2",
+                        "texture.stage_3",
+                        "texture.stage_4",
+                        "texture.stage_5",
+                        "texture.stage_6",
+                        "texture.stage_7"
+                    ]
+                }
+            },
+            "textures": [
+                "Array.stage_textures[query.property('property:growth')]"
+            ],
+            "geometry": "geometry.default",
+            "materials": [
+                {
+                    "*": "material.default"
+                }
+            ],
+            "filter_lighting": true
+        },
+        "controller.render.block_entity_pitcher_crop": {
+            "arrays": {
+                "textures": {
+                    "Array.stage_textures": [
+                        "texture.stage_0",
+                        "texture.stage_1",
+                        "texture.stage_2",
+                        "texture.stage_3",
+                        "texture.stage_4"
+                    ]
+                }
+            },
+            "textures": [
+                "Array.stage_textures[math.min(query.property('property:growth'), 4)]"
+            ],
+            "geometry": "geometry.default",
+            "materials": [
+                {
+                    "*": "material.default"
+                }
+            ],
+            "part_visibility": [
+                {
+                    "stage_0": "query.property('property:growth') == 0",
+                    "stage_1_4": "query.property('property:growth') >= 1",
+                    "stage_3_4": "query.property('property:growth') >= 3"
+                }
+            ],
+            "filter_lighting": true
+        },
+        "controller.render.block_entity_stem": {
+            "arrays": {
+                "textures": {
+                    "Array.stage_textures": [
+                        "texture.stage_0",
+                        "texture.stage_1",
+                        "texture.stage_2",
+                        "texture.stage_3",
+                        "texture.stage_4",
+                        "texture.stage_5",
+                        "texture.stage_6",
+                        "texture.stage_7"
+                    ]
+                }
+            },
+            "textures": [
+                "query.property('property:growth') >= 7 && query.property('property:facing_direction') != 0 ? texture.connected : Array.stage_textures[query.property('property:growth')]"
+            ],
+            "geometry": "query.property('property:growth') >= 7 && query.property('property:facing_direction') != 0 ? geometry.connected : geometry.normal",
+            "materials": [
+                {
+                    "*": "material.default"
+                }
+            ],
+            "part_visibility": [
+                {
+                    "north": "query.property('property:facing_direction') == 2",
+                    "east": "query.property('property:facing_direction') == 5",
+                    "south": "query.property('property:facing_direction') == 3 || query.property('property:facing_direction') == 1",
+                    "west": "query.property('property:facing_direction') == 4"
+                }
+            ],
+            "filter_lighting": true
+        },
+        "controller.render.block_entity_vines": {
+            "textures": [
+                "query.property('property:is_head') ? texture.head : texture.body"
+            ],
+            "geometry": "geometry.default",
+            "materials": [
+                {
+                    "*": "material.default"
+                }
+            ],
+            "uv_anim": {
+                "scale": [
+                    1,
+                    "1 / 121"
+                ],
+                "offset": [
+                    0,
+                    "Math.mod(Math.floor(query.life_time * 30), 121) / 121"
+                ]
+            },
+            "filter_lighting": true
+        },
+        "controller.render.block_entity_front": {
+            "textures": [
+                "texture.default"
+            ],
+            "geometry": "geometry.default",
+            "materials": [
+                {
+                    "*": "material.default"
+                }
+            ],
+            "part_visibility": [
+                {
+                    "north": "query.property('property:cardinal_direction') == 'north'",
+                    "east": "query.property('property:cardinal_direction') == 'east'",
+                    "south": "query.property('property:cardinal_direction') == 'south'",
+                    "west": "query.property('property:cardinal_direction') == 'west'"
+                }
+            ],
+            "filter_lighting": true
+        },
+        "controller.render.block_entity_front_blast_furnace": {
+            "textures": [
+                "texture.default"
+            ],
+            "geometry": "geometry.default",
+            "materials": [
+                {
+                    "*": "material.default"
+                }
+            ],
+            "part_visibility": [
+                {
+                    "north": "query.property('property:cardinal_direction') == 'north'",
+                    "east": "query.property('property:cardinal_direction') == 'east'",
+                    "south": "query.property('property:cardinal_direction') == 'south'",
+                    "west": "query.property('property:cardinal_direction') == 'west'"
+                }
+            ],
+            "uv_anim": {
+                "scale": [
+                    1,
+                    "1 / 31"
+                ],
+                "offset": [
+                    0,
+                    "Math.mod(Math.floor(query.life_time * 30), 31) / 31"
+                ]
+            },
+            "filter_lighting": true
+        },
+        "controller.render.block_entity_front_smoker": {
+            "textures": [
+                "texture.default"
+            ],
+            "geometry": "geometry.default",
+            "materials": [
+                {
+                    "*": "material.default"
+                }
+            ],
+            "part_visibility": [
+                {
+                    "north": "query.property('property:cardinal_direction') == 'north'",
+                    "east": "query.property('property:cardinal_direction') == 'east'",
+                    "south": "query.property('property:cardinal_direction') == 'south'",
+                    "west": "query.property('property:cardinal_direction') == 'west'"
+                }
+            ],
+            "uv_anim": {
+                "scale": [
+                    1,
+                    "1 / 46"
+                ],
+                "offset": [
+                    0,
+                    "Math.mod(Math.floor(query.life_time * 30), 46) / 46"
+                ]
+            },
+            "filter_lighting": true
+        },
+        "controller.render.block_entity_all_sides": {
+            "textures": [
+                "texture.default"
+            ],
+            "geometry": "geometry.default",
+            "materials": [
+                {
+                    "*": "material.default"
+                }
+            ],
+            "part_visibility": [
+                {
+                    "up": "variable.direction_bits == 0 || math.mod(math.floor(variable.direction_bits / 2), 2)",
+                    "down": "variable.direction_bits == 0 || math.mod(math.floor(variable.direction_bits), 2)",
+                    "north": "variable.direction_bits == 0 || math.mod(math.floor(variable.direction_bits / 16), 2)",
+                    "east": "variable.direction_bits == 0 || math.mod(math.floor(variable.direction_bits / 32), 2)",
+                    "south": "variable.direction_bits == 0 || math.mod(math.floor(variable.direction_bits / 4), 2)",
+                    "west": "variable.direction_bits == 0 || math.mod(math.floor(variable.direction_bits / 8), 2)"
+                }
+            ],
+            "uv_anim": {
+                "scale": [
+                    1,
+                    "1 / 121"
+                ],
+                "offset": [
+                    0,
+                    "Math.mod(Math.floor(query.life_time * 30), 121) / 121"
+                ]
+            },
+            "filter_lighting": true
+        },
+        "controller.render.block_entity_4_sides": {
+            "textures": [
+                "texture.default"
+            ],
+            "geometry": "geometry.default",
+            "materials": [
+                {
+                    "*": "material.default"
+                }
+            ],
+            "part_visibility": [
+                {
+                    "north": "variable.direction_bits == 0 || math.mod(math.floor(variable.direction_bits / 4), 2)",
+                    "east": "variable.direction_bits == 0 || math.mod(math.floor(variable.direction_bits / 8), 2)",
+                    "south": "variable.direction_bits == 0 || math.mod(math.floor(variable.direction_bits), 2)",
+                    "west": "variable.direction_bits == 0 || math.mod(math.floor(variable.direction_bits / 2), 2)"
+                }
+            ],
+            "filter_lighting": true
+        },
+        "controller.render.block_entity_coral_wall_fan": {
+            "textures": [
+                "texture.default"
+            ],
+            "geometry": "geometry.default",
+            "materials": [
+                {
+                    "*": "material.default"
+                }
+            ],
+            "part_visibility": [
+                {
+                    "north": "query.property('property:coral_direction') == 2",
+                    "east": "query.property('property:coral_direction') == 1",
+                    "south": "query.property('property:coral_direction') == 3",
+                    "west": "query.property('property:coral_direction') == 0"
+                }
+            ],
+            "filter_lighting": true
+        },
+        "controller.render.block_entity_flat_flowers": {
+            "textures": [
+                "texture.default"
+            ],
+            "geometry": "geometry.default",
+            "materials": [
+                {
+                    "*": "material.default"
+                }
+            ],
+            "part_visibility": [
+                {
+                    "growth_1": "query.property('property:growth') >= 1",
+                    "growth_2": "query.property('property:growth') >= 2",
+                    "growth_3": "query.property('property:growth') >= 3"
+                }
+            ],
+            "filter_lighting": true
+        },
+        "controller.render.block_entity_cocoa": {
+            "arrays": {
+                "textures": {
+                    "Array.stage_textures": [
+                        "texture.stage_0",
+                        "texture.stage_1",
+                        "texture.stage_2"
+                    ]
+                }
+            },
+            "textures": [
+                "Array.stage_textures[math.min(query.property('property:age'), 2)]"
+            ],
+            "geometry": "geometry.default",
+            "materials": [
+                {
+                    "*": "material.default"
+                }
+            ],
+            "part_visibility": [
+                {
+                    "age_0_north": "query.property('property:age') == 0 && query.property('property:direction') == 2",
+                    "age_0_east": "query.property('property:age') == 0 && query.property('property:direction') == 1",
+                    "age_0_south": "query.property('property:age') == 0 && query.property('property:direction') == 0",
+                    "age_0_west": "query.property('property:age') == 0 && query.property('property:direction') == 3",
+                    "age_1_north": "query.property('property:age') == 1 && query.property('property:direction') == 2",
+                    "age_1_east": "query.property('property:age') == 1 && query.property('property:direction') == 1",
+                    "age_1_south": "query.property('property:age') == 1 && query.property('property:direction') == 0",
+                    "age_1_west": "query.property('property:age') == 1 && query.property('property:direction') == 3",
+                    "age_2_north": "query.property('property:age') >= 2 && query.property('property:direction') == 2",
+                    "age_2_east": "query.property('property:age') >= 2 && query.property('property:direction') == 1",
+                    "age_2_south": "query.property('property:age') >= 2 && query.property('property:direction') == 0",
+                    "age_2_west": "query.property('property:age') >= 2 && query.property('property:direction') == 3"
+                }
+            ],
+            "filter_lighting": true
+        },
+        "controller.render.block_entity_seagrass": {
+            "textures": [
+                "query.property('property:sea_grass_type') == 'default' ? texture.short : texture.tall"
+            ],
+            "geometry": "query.property('property:sea_grass_type') == 'default' ? geometry.short : geometry.tall",
+            "materials": [
+                {
+                    "*": "material.default"
+                }
+            ],
+            "uv_anim": {
+                "scale": [
+                    1,
+                    "1 / variable.animation_frame_count"
+                ],
+                "offset": [
+                    0,
+                    "Math.mod(Math.floor(query.life_time * 30), variable.animation_frame_count) / variable.animation_frame_count"
+                ]
+            },
+            "filter_lighting": true
+        },
+        "controller.render.block_entity_bamboo": {
+            "textures": [
+                "texture.default"
+            ],
+            "geometry": "geometry.default",
+            "materials": [
+                {
+                    "*": "material.default"
+                }
+            ],
+            "part_visibility": [
+                {
+                    "thin_stalk": "query.property('property:bamboo_stalk_thickness') == 'thin'",
+                    "thick_stalk": "query.property('property:bamboo_stalk_thickness') == 'thick'",
+                    "small_leaves": "query.property('property:bamboo_leaf_size') == 'small_leaves'",
+                    "large_leaves": "query.property('property:bamboo_leaf_size') == 'large_leaves'"
+                }
+            ],
+            "filter_lighting": true
+        },
+        "controller.render.block_entity_snow_layer": {
+            "textures": [
+                "texture.default"
+            ],
+            "geometry": "geometry.default",
+            "materials": [
+                {
+                    "*": "material.default"
+                }
+            ],
+            "part_visibility": [
+                {
+                    "layer_0": "query.property('property:height') == 0",
+                    "layer_1": "query.property('property:height') == 1",
+                    "layer_2": "query.property('property:height') == 2",
+                    "layer_3": "query.property('property:height') == 3",
+                    "layer_4": "query.property('property:height') == 4",
+                    "layer_5": "query.property('property:height') == 5",
+                    "layer_6": "query.property('property:height') == 6",
+                    "layer_7": "query.property('property:height') == 7"
+                }
+            ],
+            "filter_lighting": true
+        },
+        "controller.render.block_entity_pointed_dripstone": {
+            "textures": [
+                "variable.hanging ? (variable.thickness == 'merge' ? texture.down_merge : variable.thickness == 'tip' ? texture.down_tip : variable.thickness == 'frustum' ? texture.down_frustum : variable.thickness == 'middle' ? texture.down_middle : texture.down_base) : (variable.thickness == 'merge' ? texture.up_merge : variable.thickness == 'tip' ? texture.up_tip : variable.thickness == 'frustum' ? texture.up_frustum : variable.thickness == 'middle' ? texture.up_middle : texture.up_base)"
+            ],
+            "geometry": "geometry.default",
+            "materials": [
+                {
+                    "*": "material.default"
+                }
+            ],
+            "filter_lighting": true
+        },
+        "controller.render.block_entity_pale_moss_carpet": {
+            "textures": [
+                "texture.default"
+            ],
+            "geometry": "geometry.default",
+            "materials": [
+                {
+                    "*": "material.default"
+                }
+            ],
+            "part_visibility": [
+                {
+                    "north_short": "query.property('property:pale_moss_carpet_side_north') == 'short'",
+                    "north_tall": "query.property('property:pale_moss_carpet_side_north') == 'tall'",
+                    "east_short": "query.property('property:pale_moss_carpet_side_east') == 'short'",
+                    "east_tall": "query.property('property:pale_moss_carpet_side_east') == 'tall'",
+                    "south_short": "query.property('property:pale_moss_carpet_side_south') == 'short'",
+                    "south_tall": "query.property('property:pale_moss_carpet_side_south') == 'tall'",
+                    "west_short": "query.property('property:pale_moss_carpet_side_west') == 'short'",
+                    "west_tall": "query.property('property:pale_moss_carpet_side_west') == 'tall'"
+                }
+            ],
+            "filter_lighting": true
+        },
+        "controller.render.block_entity_pale_hanging_moss": {
+            "textures": [
+                "query.property('property:tip') ? texture.tip : texture.middle"
+            ],
+            "geometry": "geometry.default",
+            "materials": [
+                {
+                    "*": "material.default"
+                }
+            ],
+            "filter_lighting": true
+        },
+        "controller.render.block_entity_big_dripleaf": {
+            "textures": [
+                "texture.default"
+            ],
+            "geometry": "geometry.default",
+            "materials": [
+                {
+                    "*": "material.default"
+                }
+            ],
+            "part_visibility": [
+                {
+                    "north_full_stem": "!variable.is_head && variable.cardinal_direction == 'north'",
+                    "east_full_stem": "!variable.is_head && variable.cardinal_direction == 'east'",
+                    "south_full_stem": "!variable.is_head && variable.cardinal_direction == 'south'",
+                    "west_full_stem": "!variable.is_head && variable.cardinal_direction == 'west'",
+                    "north_stem": "variable.is_head && variable.cardinal_direction == 'north'",
+                    "north_stable": "variable.is_head && variable.cardinal_direction == 'north' && (variable.tilt == 'none' || variable.tilt == 'unstable')",
+                    "north_tilt": "variable.is_head && variable.cardinal_direction == 'north' && variable.tilt == 'partial_tilt'",
+                    "north_full_tilt": "variable.is_head && variable.cardinal_direction == 'north' && variable.tilt == 'full_tilt'",
+                    "east_stem": "variable.is_head && variable.cardinal_direction == 'east'",
+                    "east_stable": "variable.is_head && variable.cardinal_direction == 'east' && (variable.tilt == 'none' || variable.tilt == 'unstable')",
+                    "east_tilt": "variable.is_head && variable.cardinal_direction == 'east' && variable.tilt == 'partial_tilt'",
+                    "east_full_tilt": "variable.is_head && variable.cardinal_direction == 'east' && variable.tilt == 'full_tilt'",
+                    "south_stem": "variable.is_head && variable.cardinal_direction == 'south'",
+                    "south_stable": "variable.is_head && variable.cardinal_direction == 'south' && (variable.tilt == 'none' || variable.tilt == 'unstable')",
+                    "south_tilt": "variable.is_head && variable.cardinal_direction == 'south' && variable.tilt == 'partial_tilt'",
+                    "south_full_tilt": "variable.is_head && variable.cardinal_direction == 'south' && variable.tilt == 'full_tilt'",
+                    "west_stem": "variable.is_head && variable.cardinal_direction == 'west'",
+                    "west_stable": "variable.is_head && variable.cardinal_direction == 'west' && (variable.tilt == 'none' || variable.tilt == 'unstable')",
+                    "west_tilt": "variable.is_head && variable.cardinal_direction == 'west' && variable.tilt == 'partial_tilt'",
+                    "west_full_tilt": "variable.is_head && variable.cardinal_direction == 'west' && variable.tilt == 'full_tilt'"
+                }
+            ],
+            "filter_lighting": true
+        },
+        "controller.render.block_entity_firefly_bush": {
+            "textures": [
+                "texture.default"
+            ],
+            "geometry": "geometry.default",
+            "materials": [
+                {
+                    "*": "material.default"
+                }
+            ],
+            "uv_anim": {
+                "scale": [
+                    1,
+                    "1 / 51"
+                ],
+                "offset": [
+                    0,
+                    "Math.mod(Math.floor(query.life_time * 30), 51) / 51"
+                ]
+            },
+            "filter_lighting": true
+        },
+        "controller.render.block_entity_amethyst_cluster": {
+            "textures": [
+                "texture.default"
+            ],
+            "geometry": "geometry.default",
+            "materials": [
+                {
+                    "*": "material.default"
+                }
+            ],
+            "part_visibility": [
+                {
+                    "up": "query.property('property:block_face') == 'up'",
+                    "down": "query.property('property:block_face') == 'down'",
+                    "north": "query.property('property:block_face') == 'north'",
+                    "east": "query.property('property:block_face') == 'east'",
+                    "south": "query.property('property:block_face') == 'south'",
+                    "west": "query.property('property:block_face') == 'west'"
+                }
+            ],
+            "filter_lighting": true
+        },
+        "controller.render.block_entity_mushroom_stem": {
+            "textures": [
+                "query.property('property:huge_mushroom_bits') == 10 ? texture.top_bottom : texture.default"
+            ],
+            "geometry": "geometry.default",
+            "materials": [
+                {
+                    "*": "material.default"
+                }
+            ],
+            "filter_lighting": true
+        },
+        "controller.render.block_entity_mushroom_block": {
+            "textures": [
+                "texture.default"
+            ],
+            "geometry": "geometry.default",
+            "materials": [
+                {
+                    "*": "material.default"
+                }
+            ],
+            "part_visibility": [
+                {
+                    "0": "query.property('property:huge_mushroom_bits') == 0",
+                    "1": "query.property('property:huge_mushroom_bits') == 1",
+                    "2": "query.property('property:huge_mushroom_bits') == 2",
+                    "3": "query.property('property:huge_mushroom_bits') == 3",
+                    "4": "query.property('property:huge_mushroom_bits') == 4",
+                    "5": "query.property('property:huge_mushroom_bits') == 5",
+                    "6": "query.property('property:huge_mushroom_bits') == 6",
+                    "7": "query.property('property:huge_mushroom_bits') == 7",
+                    "8": "query.property('property:huge_mushroom_bits') == 8",
+                    "9": "query.property('property:huge_mushroom_bits') == 9",
+                    "10": "query.property('property:huge_mushroom_bits') == 10",
+                    "11_13": "query.property('property:huge_mushroom_bits') >= 11 && query.property('property:huge_mushroom_bits') <= 13",
+                    "14": "query.property('property:huge_mushroom_bits') == 14",
+                    "15": "query.property('property:huge_mushroom_bits') == 15"
+                }
+            ],
+            "filter_lighting": true
+        },
+        "controller.render.block_entity_trial_spawner": {
+            "textures": [
+                "variable.ominous ? (variable.state == 0 || variable.state == 5 ? texture.inactive_ominous : variable.state <= 2 ? texture.active_ominous : texture.open_ominous) : (variable.state == 0 || variable.state == 5 ? texture.inactive : variable.state <= 2 ? texture.active : texture.open)"
+            ],
+            "geometry": "geometry.default",
+            "materials": [
+                {
+                    "*": "material.default"
+                }
+            ],
+            "filter_lighting": true
+        },
+        "controller.render.block_entity_vault": {
+            "textures": [
+                "variable.ominous ? (variable.state == 'active' ? texture.active_ominous : variable.state == 'ejecting' ? texture.ejecting_ominous : variable.state == 'inactive' ? texture.inactive_ominous : texture.unlocking_ominous) : (variable.state == 'active' ? texture.active : variable.state == 'ejecting' ? texture.ejecting : variable.state == 'inactive' ? texture.inactive : texture.unlocking)"
+            ],
+            "geometry": "geometry.default",
+            "materials": [
+                {
+                    "*": "material.default"
+                }
+            ],
+            "part_visibility": [
+                {
+                    "north": "query.property('property:cardinal_direction') == 'north'",
+                    "east": "query.property('property:cardinal_direction') == 'east'",
+                    "south": "query.property('property:cardinal_direction') == 'south'",
+                    "west": "query.property('property:cardinal_direction') == 'west'"
+                }
+            ],
+            "filter_lighting": true
+        },
+        "controller.render.block_entity_creaking_heart": {
+            "textures": [
+                "query.property('property:creaking_heart_state') == 'uprooted' ? texture.inactive : query.property('property:creaking_heart_state') == 'dormant' ? texture.dormant : texture.active"
+            ],
+            "geometry": "geometry.default",
+            "materials": [
+                {
+                    "*": "material.default"
+                }
+            ],
+            "part_visibility": [
+                {
+                    "x": "query.property('property:pillar_axis') == 'x'",
+                    "y": "query.property('property:pillar_axis') == 'y'",
+                    "z": "query.property('property:pillar_axis') == 'z'"
+                }
+            ],
+            "filter_lighting": true
+        },
+        "controller.render.block_entity_end_portal_frame": {
+            "textures": [
+                "texture.default"
+            ],
+            "geometry": "geometry.default",
+            "materials": [
+                {
+                    "*": "material.default"
+                }
+            ],
+            "part_visibility": [
+                {
+                    "north": "query.property('property:cardinal_direction') == 'north'",
+                    "eye_north": "query.property('property:cardinal_direction') == 'north' && query.property('property:end_portal_eye_bit')",
+                    "east": "query.property('property:cardinal_direction') == 'east'",
+                    "eye_east": "query.property('property:cardinal_direction') == 'east' && query.property('property:end_portal_eye_bit')",
+                    "south": "query.property('property:cardinal_direction') == 'south'",
+                    "eye_south": "query.property('property:cardinal_direction') == 'south' && query.property('property:end_portal_eye_bit')",
+                    "west": "query.property('property:cardinal_direction') == 'west'",
+                    "eye_west": "query.property('property:cardinal_direction') == 'west' && query.property('property:end_portal_eye_bit')"
+                }
+            ],
+            "filter_lighting": true
+        },
+        "controller.render.block_entity_grindstone": {
+            "textures": [
+                "texture.default"
+            ],
+            "geometry": "geometry.default",
+            "materials": [
+                {
+                    "*": "material.default"
+                }
+            ],
+            "part_visibility": [
+                {
+                    "north_standing": "(query.property('property:direction') == 0 || query.property('property:direction') == 2) && (query.property('property:attachment') == 'standing' || query.property('property:attachment') == 'multiple')",
+                    "north_side": "(query.property('property:direction') == 0 || query.property('property:direction') == 2) && query.property('property:attachment') == 'side'",
+                    "north_hanging": "(query.property('property:direction') == 0 || query.property('property:direction') == 2) && query.property('property:attachment') == 'hanging'",
+                    "east_standing": "(query.property('property:direction') == 1 || query.property('property:direction') == 3) && (query.property('property:attachment') == 'standing' || query.property('property:attachment') == 'multiple')",
+                    "east_side": "(query.property('property:direction') == 1 || query.property('property:direction') == 3) && query.property('property:attachment') == 'side'",
+                    "east_hanging": "(query.property('property:direction') == 1 || query.property('property:direction') == 3) && query.property('property:attachment') == 'hanging'"
+                }
+            ],
+            "filter_lighting": true
+        },
+        "controller.render.block_entity_sniffer_egg": {
+            "textures": [
+                "query.property('property:cracked_state') == 'no_cracks' ? texture.not_cracked : query.property('property:cracked_state') == 'cracked' ? texture.slightly_cracked : texture.very_cracked"
+            ],
+            "geometry": "geometry.default",
+            "materials": [
+                {
+                    "*": "material.default"
+                }
+            ],
+            "filter_lighting": true
+        },
+        "controller.render.block_entity_dried_ghast": {
+            "arrays": {
+                "textures": {
+                    "Array.stage_textures": [
+                        "texture.stage_0",
+                        "texture.stage_1",
+                        "texture.stage_2",
+                        "texture.stage_3"
+                    ]
+                }
+            },
+            "textures": [
+                "Array.stage_textures[query.property('property:rehydration_level')]"
+            ],
+            "geometry": "geometry.default",
+            "materials": [
+                {
+                    "*": "material.default"
+                }
+            ],
+            "filter_lighting": true
+        },
+        "controller.render.block_entity_magma": {
+            "textures": [
+                "texture.default"
+            ],
+            "geometry": "geometry.default",
+            "materials": [
+                {
+                    "*": "material.default"
+                }
+            ],
+            "uv_anim": {
+                "scale": [
+                    1,
+                    "1 / 46"
+                ],
+                "offset": [
+                    0,
+                    "Math.mod(Math.floor(query.life_time * 29.999999999999996), 46) / 46"
+                ]
+            },
+            "filter_lighting": true
+        },
+        "controller.render.block_entity_nether_wart": {
+            "arrays": {
+                "textures": {
+                    "Array.age_textures": [
+                        "texture.age_0",
+                        "texture.age_1",
+                        "texture.age_1",
+                        "texture.age_2"
+                    ]
+                }
+            },
+            "textures": [
+                "Array.age_textures[query.property('property:age')]"
+            ],
+            "geometry": "geometry.default",
+            "materials": [
+                {
+                    "*": "material.default"
+                }
+            ],
+            "filter_lighting": true
+        },
+        "controller.render.block_entity_chorus_plant": {
+            "textures": [
+                "texture.default"
+            ],
+            "geometry": "geometry.default",
+            "materials": [
+                {
+                    "*": "material.default"
+                }
+            ],
+            "part_visibility": [
+                {
+                    "up_thin": "query.property('property:up') == 'thin'",
+                    "up_thick": "query.property('property:up') == 'thick'",
+                    "up_connect": "query.property('property:up') == 'connect'",
+                    "down_thin": "query.property('property:down') == 'thin'",
+                    "down_thick": "query.property('property:down') == 'thick'",
+                    "down_connect": "query.property('property:down') == 'connect'",
+                    "north_thin": "query.property('property:north') == 'thin'",
+                    "north_thick": "query.property('property:north') == 'thick'",
+                    "north_connect": "query.property('property:north') == 'connect'",
+                    "east_thin": "query.property('property:east') == 'thin'",
+                    "east_thick": "query.property('property:east') == 'thick'",
+                    "east_connect": "query.property('property:east') == 'connect'",
+                    "south_thin": "query.property('property:south') == 'thin'",
+                    "south_thick": "query.property('property:south') == 'thick'",
+                    "south_connect": "query.property('property:south') == 'connect'",
+                    "west_thin": "query.property('property:west') == 'thin'",
+                    "west_thick": "query.property('property:west') == 'thick'",
+                    "west_connect": "query.property('property:west') == 'connect'"
+                }
+            ],
+            "filter_lighting": true
+        },
+        "controller.render.block_entity_chorus_flower": {
+            "textures": [
+                "query.property('property:age') == 5 ? texture.age_5 : texture.age_0_4"
+            ],
+            "geometry": "geometry.default",
+            "materials": [
+                {
+                    "*": "material.default"
+                }
+            ],
+            "filter_lighting": true
+        },
+        "controller.render.block_entity_sculk": {
+            "textures": [
+                "texture.default"
+            ],
+            "geometry": "geometry.default",
+            "materials": [
+                {
+                    "*": "material.default"
+                }
+            ],
+            "uv_anim": {
+                "scale": [
+                    1,
+                    "1 / 121"
+                ],
+                "offset": [
+                    0,
+                    "Math.mod(Math.floor(query.life_time * 30), 121) / 121"
+                ]
+            },
+            "filter_lighting": true
+        },
+        "controller.render.block_entity_sculk_catalyst": {
+            "textures": [
+                "query.property('property:bloom') ? texture.bloom : texture.normal"
+            ],
+            "geometry": "geometry.default",
+            "materials": [
+                {
+                    "*": "query.property('property:bloom') ? material.bloom : material.normal"
+                }
+            ],
+            "uv_anim": {
+                "scale": [
+                    1,
+                    "1 / 17"
+                ],
+                "offset": [
+                    0,
+                    "Math.mod(Math.floor(query.life_time * 30), 17) / 17"
+                ]
+            },
+            "filter_lighting": true
+        },
+        "controller.render.block_entity_sculk_shrieker": {
+            "textures": [
+                "query.property('property:can_summon') ? texture.can_summon : texture.normal"
+            ],
+            "geometry": "geometry.default",
+            "materials": [
+                {
+                    "*": "material.default"
+                }
+            ],
+            "uv_anim": {
+                "scale": [
+                    1,
+                    "1 / variable.frame_count"
+                ],
+                "offset": [
+                    0,
+                    "Math.mod(Math.floor(query.life_time * 30), variable.frame_count) / variable.frame_count"
+                ]
+            },
+            "filter_lighting": true
+        },
+        "controller.render.block_entity_sculk_sensor": {
+            "textures": [
+                "query.property('property:sculk_sensor_phase') >= 1 ? texture.active : texture.inactive"
+            ],
+            "geometry": "geometry.default",
+            "materials": [
+                {
+                    "*": "material.default"
+                }
+            ],
+            "uv_anim": {
+                "scale": [
+                    1,
+                    "1 / variable.frame_count"
+                ],
+                "offset": [
+                    0,
+                    "Math.mod(Math.floor(query.life_time * 30), variable.frame_count) / variable.frame_count"
+                ]
+            },
+            "filter_lighting": true
+        },
+        "controller.render.block_entity_calibrated_sculk_sensor": {
+            "textures": [
+                "query.property('property:sculk_sensor_phase') >= 1 ? texture.active : texture.inactive"
+            ],
+            "geometry": "geometry.default",
+            "materials": [
+                {
+                    "*": "material.default"
+                }
+            ],
+            "part_visibility": [
+                {
+                    "north": "query.property('property:cardinal_direction') == 'north'",
+                    "east": "query.property('property:cardinal_direction') == 'east'",
+                    "south": "query.property('property:cardinal_direction') == 'south'",
+                    "west": "query.property('property:cardinal_direction') == 'west'"
+                }
+            ],
+            "uv_anim": {
+                "scale": [
+                    1,
+                    "1 / variable.frame_count"
+                ],
+                "offset": [
+                    0,
+                    "Math.mod(Math.floor(query.life_time * 30), variable.frame_count) / variable.frame_count"
+                ]
+            },
+            "filter_lighting": true
+        },
+        "controller.render.block_entity_cake": {
+            "textures": [
+                "texture.default"
+            ],
+            "geometry": "geometry.default",
+            "materials": [
+                {
+                    "*": "material.default"
+                }
+            ],
+            "part_visibility": [
+                {
+                    "bite_count_0": "query.property('property:bite_counter') == 0",
+                    "bite_count_1": "query.property('property:bite_counter') == 1",
+                    "bite_count_2": "query.property('property:bite_counter') == 2",
+                    "bite_count_3": "query.property('property:bite_counter') == 3",
+                    "bite_count_4": "query.property('property:bite_counter') == 4",
+                    "bite_count_5": "query.property('property:bite_counter') == 5",
+                    "bite_count_6": "query.property('property:bite_counter') == 6"
+                }
+            ],
+            "filter_lighting": true
+        },
+        "controller.render.block_entity_candle_cake": {
+            "textures": [
+                "query.property('property:lit') ? texture.lit : texture.unlit"
+            ],
+            "geometry": "geometry.default",
+            "materials": [
+                {
+                    "*": "material.default"
+                }
+            ],
+            "filter_lighting": true
+        },
+        "controller.render.block_entity_bed": {
+            "textures": [
+                "variable.color == 'white' ? texture.white : variable.color == 'light_gray' ? texture.light_gray : variable.color == 'gray' ? texture.gray : variable.color == 'black' ? texture.black : variable.color == 'brown' ? texture.brown : variable.color == 'red' ? texture.red : variable.color == 'orange' ? texture.orange : variable.color == 'yellow' ? texture.yellow : variable.color == 'lime' ? texture.lime : variable.color == 'green' ? texture.green : variable.color == 'cyan' ? texture.cyan : variable.color == 'light_blue' ? texture.light_blue : variable.color == 'blue' ? texture.blue : variable.color == 'purple' ? texture.purple : variable.color == 'magenta' ? texture.magenta : texture.pink"
+            ],
+            "geometry": "geometry.default",
+            "materials": [
+                {
+                    "*": "material.default"
+                }
+            ],
+            "filter_lighting": true
+        },
+        "controller.render.block_entity_torch": {
+            "textures": [
+                "texture.default"
+            ],
+            "geometry": "geometry.default",
+            "materials": [
+                {
+                    "*": "material.default"
+                }
+            ],
+            "part_visibility": [
+                {
+                    "top": "query.property('property:torch_facing_direction') == 'top'",
+                    "north": "query.property('property:torch_facing_direction') == 'north'",
+                    "east": "query.property('property:torch_facing_direction') == 'east' || query.property('property:torch_facing_direction') == 'unknown'",
+                    "south": "query.property('property:torch_facing_direction') == 'south'",
+                    "west": "query.property('property:torch_facing_direction') == 'west'"
+                }
+            ],
+            "filter_lighting": true
+        },
+        "controller.render.block_entity_sea_pickle": {
+            "textures": [
+                "texture.default"
+            ],
+            "geometry": "geometry.default",
+            "materials": [
+                {
+                    "*": "material.default"
+                }
+            ],
+            "part_visibility": [
+                {
+                    "pickle_0": "query.property('property:cluster_count') == 0",
+                    "alive_0": "query.property('property:cluster_count') == 0 && !query.property('property:dead_bit')",
+                    "pickle_1": "query.property('property:cluster_count') == 1",
+                    "alive_1": "query.property('property:cluster_count') == 1 && !query.property('property:dead_bit')",
+                    "pickle_2": "query.property('property:cluster_count') == 2",
+                    "alive_2": "query.property('property:cluster_count') == 2 && !query.property('property:dead_bit')",
+                    "pickle_3": "query.property('property:cluster_count') == 3",
+                    "alive_3": "query.property('property:cluster_count') == 3 && !query.property('property:dead_bit')"
+                }
+            ],
+            "filter_lighting": true
+        },
+        "controller.render.block_entity_lantern": {
+            "textures": [
+                "texture.default"
+            ],
+            "geometry": "geometry.default",
+            "materials": [
+                {
+                    "*": "material.default"
+                }
+            ],
+            "part_visibility": [
+                {
+                    "standing": "!query.property('property:hanging')",
+                    "hanging": "query.property('property:hanging')"
+                }
+            ],
+            "filter_lighting": true
+        },
+        "controller.render.block_entity_candle": {
+            "textures": [
+                "query.property('property:lit') ? texture.lit : texture.normal"
+            ],
+            "geometry": "geometry.default",
+            "materials": [
+                {
+                    "*": "material.default"
+                }
+            ],
+            "part_visibility": [
+                {
+                    "candle_1": "query.property('property:candles') == 0",
+                    "candle_2": "query.property('property:candles') == 1",
+                    "candle_3": "query.property('property:candles') == 2",
+                    "candle_4": "query.property('property:candles') == 3"
+                }
+            ],
+            "filter_lighting": true
+        },
+        "controller.render.block_entity_suspicious_block": {
+            "arrays": {
+                "textures": {
+                    "Array.stage_textures": [
+                        "texture.stage_0",
+                        "texture.stage_1",
+                        "texture.stage_2",
+                        "texture.stage_3"
+                    ]
+                }
+            },
+            "textures": [
+                "Array.stage_textures[query.property('property:brushed_progress')]"
+            ],
+            "geometry": "geometry.default",
+            "materials": [
+                {
+                    "*": "material.default"
+                }
+            ],
+            "filter_lighting": true
+        },
+        "controller.render.block_entity_campfire": {
+            "textures": [
+                "query.property('property:extinguished') ? texture.extinguished : texture.lit"
+            ],
+            "geometry": "query.property('property:extinguished') ? geometry.extinguished : geometry.lit",
+            "materials": [
+                {
+                    "*": "query.property('property:extinguished') ? material.extinguished : material.lit"
+                }
+            ],
+            "part_visibility": [
+                {
+                    "ns": "variable.ns",
+                    "ew": "!variable.ns"
+                }
+            ],
+            "filter_lighting": true,
+            "uv_anim": {
+                "scale": [
+                    1,
+                    "1 / 117"
+                ],
+                "offset": [
+                    0,
+                    "Math.mod(Math.floor(query.life_time * 8), 117) / 117"
+                ]
+            }
+        },
+        "controller.render.block_entity_brewing_stand": {
+            "textures": [
+                "texture.default"
+            ],
+            "geometry": "geometry.default",
+            "materials": [
+                {
+                    "*": "material.default"
+                }
+            ],
+            "part_visibility": [
+                {
+                    "empty_0": "!query.property('property:brewing_stand_slot_a_bit')",
+                    "bottle_0": "query.property('property:brewing_stand_slot_a_bit')",
+                    "empty_1": "!query.property('property:brewing_stand_slot_b_bit')",
+                    "bottle_1": "query.property('property:brewing_stand_slot_b_bit')",
+                    "empty_2": "!query.property('property:brewing_stand_slot_c_bit')",
+                    "bottle_2": "query.property('property:brewing_stand_slot_c_bit')"
+                }
+            ],
+            "filter_lighting": true
+        },
+        "controller.render.block_entity_anvil": {
+            "textures": [
+                "texture.default"
+            ],
+            "geometry": "geometry.default",
+            "materials": [
+                {
+                    "*": "material.default"
+                }
+            ],
+            "part_visibility": [
+                {
+                    "north": "query.property('property:cardinal_direction') == 'north'",
+                    "east": "query.property('property:cardinal_direction') == 'east'",
+                    "south": "query.property('property:cardinal_direction') == 'south'",
+                    "west": "query.property('property:cardinal_direction') == 'west'"
+                }
+            ],
+            "filter_lighting": true
+        },
+        "controller.render.block_entity_chiseled_bookshelf": {
+            "textures": [
+                "texture.default"
+            ],
+            "geometry": "geometry.default",
+            "materials": [
+                {
+                    "*": "material.default"
+                }
+            ],
+            "part_visibility": [
+                {
+                    "north": "variable.direction == 2",
+                    "north_book_1": "variable.direction == 2 && variable.book_1",
+                    "north_empty_1": "variable.direction == 2 && !variable.book_1",
+                    "north_book_2": "variable.direction == 2 && variable.book_2",
+                    "north_empty_2": "variable.direction == 2 && !variable.book_2",
+                    "north_book_3": "variable.direction == 2 && variable.book_3",
+                    "north_empty_3": "variable.direction == 2 && !variable.book_3",
+                    "north_book_4": "variable.direction == 2 && variable.book_4",
+                    "north_empty_4": "variable.direction == 2 && !variable.book_4",
+                    "north_book_5": "variable.direction == 2 && variable.book_5",
+                    "north_empty_5": "variable.direction == 2 && !variable.book_5",
+                    "north_book_6": "variable.direction == 2 && variable.book_6",
+                    "north_empty_6": "variable.direction == 2 && !variable.book_6",
+                    "east": "variable.direction == 3",
+                    "east_book_1": "variable.direction == 3 && variable.book_1",
+                    "east_empty_1": "variable.direction == 3 && !variable.book_1",
+                    "east_book_2": "variable.direction == 3 && variable.book_2",
+                    "east_empty_2": "variable.direction == 3 && !variable.book_2",
+                    "east_book_3": "variable.direction == 3 && variable.book_3",
+                    "east_empty_3": "variable.direction == 3 && !variable.book_3",
+                    "east_book_4": "variable.direction == 3 && variable.book_4",
+                    "east_empty_4": "variable.direction == 3 && !variable.book_4",
+                    "east_book_5": "variable.direction == 3 && variable.book_5",
+                    "east_empty_5": "variable.direction == 3 && !variable.book_5",
+                    "east_book_6": "variable.direction == 3 && variable.book_6",
+                    "east_empty_6": "variable.direction == 3 && !variable.book_6",
+                    "south": "variable.direction == 0",
+                    "south_book_1": "variable.direction == 0 && variable.book_1",
+                    "south_empty_1": "variable.direction == 0 && !variable.book_1",
+                    "south_book_2": "variable.direction == 0 && variable.book_2",
+                    "south_empty_2": "variable.direction == 0 && !variable.book_2",
+                    "south_book_3": "variable.direction == 0 && variable.book_3",
+                    "south_empty_3": "variable.direction == 0 && !variable.book_3",
+                    "south_book_4": "variable.direction == 0 && variable.book_4",
+                    "south_empty_4": "variable.direction == 0 && !variable.book_4",
+                    "south_book_5": "variable.direction == 0 && variable.book_5",
+                    "south_empty_5": "variable.direction == 0 && !variable.book_5",
+                    "south_book_6": "variable.direction == 0 && variable.book_6",
+                    "south_empty_6": "variable.direction == 0 && !variable.book_6",
+                    "west": "variable.direction == 1",
+                    "west_book_1": "variable.direction == 1 && variable.book_1",
+                    "west_empty_1": "variable.direction == 1 && !variable.book_1",
+                    "west_book_2": "variable.direction == 1 && variable.book_2",
+                    "west_empty_2": "variable.direction == 1 && !variable.book_2",
+                    "west_book_3": "variable.direction == 1 && variable.book_3",
+                    "west_empty_3": "variable.direction == 1 && !variable.book_3",
+                    "west_book_4": "variable.direction == 1 && variable.book_4",
+                    "west_empty_4": "variable.direction == 1 && !variable.book_4",
+                    "west_book_5": "variable.direction == 1 && variable.book_5",
+                    "west_empty_5": "variable.direction == 1 && !variable.book_5",
+                    "west_book_6": "variable.direction == 1 && variable.book_6",
+                    "west_empty_6": "variable.direction == 1 && !variable.book_6"
+                }
+            ],
+            "filter_lighting": true
+        },
+        "controller.render.block_entity_shelf": {
+            "textures": [
+                "texture.default"
+            ],
+            "geometry": "geometry.default",
+            "materials": [
+                {
+                    "*": "material.default"
+                }
+            ],
+            "part_visibility": [
+                {
+                    "unpowered": "!query.property('property:powered_bit')",
+                    "powered_left": "query.property('property:powered_bit') && query.property('property:powered_shelf_type') == 3",
+                    "powered_right": "query.property('property:powered_bit') && query.property('property:powered_shelf_type') == 1",
+                    "powered_center": "query.property('property:powered_bit') && query.property('property:powered_shelf_type') == 2",
+                    "powered_unconnected": "query.property('property:powered_bit') && query.property('property:powered_shelf_type') == 0"
+                }
+            ],
+            "filter_lighting": true
+        }
+    }
+}

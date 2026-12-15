@@ -1,0 +1,82 @@
+{
+	"format_version": "1.26.70",
+	"minecraft:entity": {
+		"description": {
+			"identifier": "be:item_display",
+			"is_spawnable": true,
+			"is_summonable": true,
+			"is_experimental": false,
+			"properties": {
+				"property:rotation": {
+					"client_sync": true,
+					"type": "int",
+					"range": [
+						-1440,
+						1440
+					],
+					"default": 0
+				},
+				"property:scale": {
+					"client_sync": true,
+					"type": "float",
+					"range": [0.00, 10.00],
+					"default": "(1.00)"
+				},
+				"property:offset_x": {
+					"client_sync": true,
+					"type": "float",
+					"range": [-1000.00, 1000.00],
+					"default": "(0.00)"
+				},
+				"property:offset_y": {
+					"client_sync": true,
+					"type": "float",
+					"range": [-1000.00, 1000.00],
+					"default": "(0.00)"
+				},
+				"property:offset_z": {
+					"client_sync": true,
+					"type": "float",
+					"range": [-1000.00, 1000.00],
+					"default": "(0.00)"
+				}
+			}
+		},
+		"components": {
+			"minecraft:type_family": {
+				"family": [
+					"item_display"
+				]
+			},
+			"minecraft:breathable": {
+				"breathes_water": true
+			},
+			"minecraft:physics": {
+				"has_gravity": false,
+				"has_collision": false
+			},
+			"minecraft:health": {
+				"value": 1,
+				"min": 1
+			},
+			"minecraft:damage_sensor": {
+				"triggers": {
+					"deals_damage": "no"
+				}
+			},
+			"minecraft:collision_box": {
+				"width": 0,
+				"height": 0
+			},
+			"minecraft:rotation_locked_to_vehicle": {},
+			"minecraft:equipment": {
+				"slot_drop_chance": [
+					{
+						"slot": "slot.weapon.mainhand",
+						"drop_chance": 0
+					}
+				]
+			}
+		}
+	}
+}

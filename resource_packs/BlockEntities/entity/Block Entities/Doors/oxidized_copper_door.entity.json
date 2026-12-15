@@ -1,0 +1,28 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "be:oxidized_copper_door",
+            "geometry": {
+                "default": "geometry.door"
+            },
+            "textures": {
+                "default": "textures/entity/block_entities/doors/oxidized_copper"
+            },
+            "materials": {
+                "default": "entity_alphatest_one_sided"
+            },
+            "render_controllers": [
+                "controller.render.block_entity_door"
+            ],
+            "animations": {
+                "default": "animation.block_entity.default"
+            },
+            "scripts": {
+                "animate": [
+                    "default"
+                ]
+            }
+        }
+    }
+}

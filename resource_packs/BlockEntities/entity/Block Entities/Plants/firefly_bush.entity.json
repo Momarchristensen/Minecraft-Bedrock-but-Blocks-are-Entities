@@ -1,0 +1,28 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "be:firefly_bush",
+            "geometry": {
+                "default": "geometry.cross"
+            },
+            "textures": {
+                "default": "textures/entity/block_entities/plants/firefly_bush"
+            },
+            "materials": {
+                "default": "entity_emissive_alpha_one_sided_animated"
+            },
+            "render_controllers": [
+                "controller.render.block_entity_firefly_bush"
+            ],
+            "animations": {
+                "default": "animation.block_entity.default"
+            },
+            "scripts": {
+                "animate": [
+                    "default"
+                ]
+            }
+        }
+    }
+}

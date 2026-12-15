@@ -1,0 +1,28 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "be:dark_oak_sapling",
+            "geometry": {
+                "default": "geometry.cross"
+            },
+            "textures": {
+                "default": "textures/blocks/sapling_roofed_oak"
+            },
+            "materials": {
+                "default": "entity_alphatest_one_sided"
+            },
+            "render_controllers": [
+                "controller.render.block_entity"
+            ],
+            "animations": {
+                "default": "animation.block_entity.default"
+            },
+            "scripts": {
+                "animate": [
+                    "default"
+                ]
+            }
+        }
+    }
+}

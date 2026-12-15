@@ -1,0 +1,28 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "be:silver_glazed_terracotta",
+            "geometry": {
+                "default": "geometry.glazed_terracotta"
+            },
+            "textures": {
+                "default": "textures/blocks/glazed_terracotta_silver"
+            },
+            "materials": {
+                "default": "entity"
+            },
+            "render_controllers": [
+                "controller.render.block_entity_glazed_terracotta"
+            ],
+            "animations": {
+                "default": "animation.block_entity.default"
+            },
+            "scripts": {
+                "animate": [
+                    "default"
+                ]
+            }
+        }
+    }
+}

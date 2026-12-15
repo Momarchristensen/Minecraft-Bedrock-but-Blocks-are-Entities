@@ -1,0 +1,35 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "be:deepslate_tile_wall",
+            "geometry": {
+                "default": "geometry.wall"
+            },
+            "textures": {
+                "default": "textures/blocks/deepslate/deepslate_tiles"
+            },
+            "materials": {
+                "default": "entity"
+            },
+            "render_controllers": [
+                "controller.render.block_entity_wall"
+            ],
+            "animations": {
+                "default": "animation.block_entity.default"
+            },
+            "scripts": {
+                "pre_animation": [
+                    "variable.north = query.property('property:wall_connection_type_north');",
+                    "variable.east = query.property('property:wall_connection_type_east');",
+                    "variable.south = query.property('property:wall_connection_type_south');",
+                    "variable.west = query.property('property:wall_connection_type_west');",
+                    "variable.no_post = !query.property('property:wall_post_bit') && variable.north == variable.south && variable.east == variable.west ? (variable.north != 'none' && variable.east == 'none' ? 'ns' : (variable.north == 'none' && variable.east != 'none') ? 'ew' : 'none') : 'none';"
+                ],
+                "animate": [
+                    "default"
+                ]
+            }
+        }
+    }
+}

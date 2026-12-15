@@ -1,0 +1,29 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "be:kelp",
+            "geometry": {
+                "default": "geometry.cross"
+            },
+            "textures": {
+                "body": "textures/entity/block_entities/plants/kelp",
+                "head": "textures/entity/block_entities/plants/kelp_top"
+            },
+            "materials": {
+                "default": "entity_alphatest_one_sided_animated"
+            },
+            "render_controllers": [
+                "controller.render.block_entity_vines"
+            ],
+            "animations": {
+                "default": "animation.block_entity.default"
+            },
+            "scripts": {
+                "animate": [
+                    "default"
+                ]
+            }
+        }
+    }
+}

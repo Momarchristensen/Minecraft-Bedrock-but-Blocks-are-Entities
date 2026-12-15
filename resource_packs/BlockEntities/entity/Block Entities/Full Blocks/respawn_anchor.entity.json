@@ -1,0 +1,33 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "be:respawn_anchor",
+            "geometry": {
+                "default": "geometry.block_top_bottom"
+            },
+            "textures": {
+                "charge_0": "textures/entity/block_entities/full_blocks/respawn_anchor/respawn_anchor_0",
+                "charge_1": "textures/entity/block_entities/full_blocks/respawn_anchor/respawn_anchor_1",
+                "charge_2": "textures/entity/block_entities/full_blocks/respawn_anchor/respawn_anchor_2",
+                "charge_3": "textures/entity/block_entities/full_blocks/respawn_anchor/respawn_anchor_3",
+                "charge_4": "textures/entity/block_entities/full_blocks/respawn_anchor/respawn_anchor_4"
+            },
+            "materials": {
+                "default": "entity",
+                "animated": "entity_animated"
+            },
+            "render_controllers": [
+                "controller.render.block_entity_respawn_anchor"
+            ],
+            "animations": {
+                "default": "animation.block_entity.default"
+            },
+            "scripts": {
+                "animate": [
+                    "default"
+                ]
+            }
+        }
+    }
+}

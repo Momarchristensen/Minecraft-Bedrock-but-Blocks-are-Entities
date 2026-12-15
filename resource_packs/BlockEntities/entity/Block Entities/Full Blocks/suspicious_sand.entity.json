@@ -1,0 +1,31 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "be:suspicious_sand",
+            "geometry": {
+                "default": "geometry.block_same"
+            },
+            "textures": {
+                "stage_0": "textures/blocks/suspicious_sand_0",
+                "stage_1": "textures/blocks/suspicious_sand_1",
+                "stage_2": "textures/blocks/suspicious_sand_2",
+                "stage_3": "textures/blocks/suspicious_sand_3"
+            },
+            "materials": {
+                "default": "entity"
+            },
+            "render_controllers": [
+                "controller.render.block_entity_suspicious_block"
+            ],
+            "animations": {
+                "default": "animation.block_entity.default"
+            },
+            "scripts": {
+                "animate": [
+                    "default"
+                ]
+            }
+        }
+    }
+}

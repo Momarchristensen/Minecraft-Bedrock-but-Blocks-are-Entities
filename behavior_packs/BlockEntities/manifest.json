@@ -1,0 +1,50 @@
+{
+    "format_version": 2,
+    "header": {
+        "description": "By ericdered1",
+        "name": "Block Entities",
+        "min_engine_version": [
+            1,
+            18,
+            30
+        ],
+        "uuid": "397da40a-4220-4a28-a43d-a3b302f9f0a0",
+        "version": [
+            1,
+            0,
+            0
+        ]
+    },
+    "modules": [
+        {
+            "type": "data",
+            "uuid": "a5ed5390-8478-4218-8637-01343d43ef4f",
+            "version": [
+                1,
+                0,
+                0
+            ]
+        },
+        {
+            "type": "script",
+            "language": "javascript",
+            "uuid": "05f4c355-2b00-458f-9380-30629cb0e788",
+            "version": [
+                1,
+                0,
+                0
+            ],
+            "entry": "scripts/main.js"
+        }
+    ],
+    "dependencies": [
+        {
+            "module_name": "@minecraft/server",
+            "version": "beta"
+        },
+        {
+            "module_name": "@minecraft/server-ui",
+            "version": "beta"
+        }
+    ]
+}

@@ -1,0 +1,29 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "be:pale_hanging_moss",
+            "geometry": {
+                "default": "geometry.cross"
+            },
+            "textures": {
+                "middle": "textures/blocks/pale_hanging_moss_middle",
+                "tip": "textures/blocks/pale_hanging_moss_tip"
+            },
+            "materials": {
+                "default": "entity_alphatest_one_sided"
+            },
+            "render_controllers": [
+                "controller.render.block_entity_pale_hanging_moss"
+            ],
+            "animations": {
+                "default": "animation.block_entity.default"
+            },
+            "scripts": {
+                "animate": [
+                    "default"
+                ]
+            }
+        }
+    }
+}

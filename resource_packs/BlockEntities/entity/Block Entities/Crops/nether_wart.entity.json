@@ -1,0 +1,30 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "be:nether_wart",
+            "geometry": {
+                "default": "geometry.crop"
+            },
+            "textures": {
+                "age_0": "textures/blocks/nether_wart_stage_0",
+                "age_1": "textures/blocks/nether_wart_stage_1",
+                "age_2": "textures/blocks/nether_wart_stage_2"
+            },
+            "materials": {
+                "default": "entity_alphatest_one_sided"
+            },
+            "render_controllers": [
+                "controller.render.block_entity_nether_wart"
+            ],
+            "animations": {
+                "default": "animation.block_entity.default"
+            },
+            "scripts": {
+                "animate": [
+                    "default"
+                ]
+            }
+        }
+    }
+}

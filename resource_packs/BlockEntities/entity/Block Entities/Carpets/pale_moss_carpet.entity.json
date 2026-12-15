@@ -1,0 +1,28 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "be:pale_moss_carpet",
+            "geometry": {
+                "default": "geometry.pale_moss_carpet"
+            },
+            "textures": {
+                "default": "textures/entity/block_entities/plants/pale_moss_carpet"
+            },
+            "materials": {
+                "default": "entity_alphatest"
+            },
+            "render_controllers": [
+                "controller.render.block_entity_pale_moss_carpet"
+            ],
+            "animations": {
+                "default": "animation.block_entity.default"
+            },
+            "scripts": {
+                "animate": [
+                    "default"
+                ]
+            }
+        }
+    }
+}

@@ -1,0 +1,41 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "be:pointed_dripstone",
+            "geometry": {
+                "default": "geometry.cross"
+            },
+            "textures": {
+                "down_tip": "textures/blocks/pointed_dripstone_down_tip",
+                "down_middle": "textures/blocks/pointed_dripstone_down_middle",
+                "down_merge": "textures/blocks/pointed_dripstone_down_merge",
+                "down_frustum": "textures/blocks/pointed_dripstone_down_frustum",
+                "down_base": "textures/blocks/pointed_dripstone_down_base",
+                "up_tip": "textures/blocks/pointed_dripstone_up_tip",
+                "up_middle": "textures/blocks/pointed_dripstone_up_middle",
+                "up_merge": "textures/blocks/pointed_dripstone_up_merge",
+                "up_frustum": "textures/blocks/pointed_dripstone_up_frustum",
+                "up_base": "textures/blocks/pointed_dripstone_up_base"
+            },
+            "materials": {
+                "default": "entity_alphatest_one_sided"
+            },
+            "render_controllers": [
+                "controller.render.block_entity_pointed_dripstone"
+            ],
+            "animations": {
+                "default": "animation.block_entity.default"
+            },
+            "scripts": {
+                "pre_animation": [
+                    "variable.thickness = query.property('property:dripstone_thickness');",
+                      "variable.hanging = query.property('property:hanging');"
+                ],
+                "animate": [
+                    "default"
+                ]
+            }
+        }
+    }
+}

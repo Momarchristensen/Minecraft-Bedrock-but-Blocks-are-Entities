@@ -1,0 +1,28 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "be:frog_spawn",
+            "geometry": {
+                "default": "geometry.frog_spawn"
+            },
+            "textures": {
+                "default": "textures/blocks/frogspawn"
+            },
+            "materials": {
+                "default": "entity_alphablend"
+            },
+            "render_controllers": [
+                "controller.render.block_entity"
+            ],
+            "animations": {
+                "default": "animation.block_entity.default"
+            },
+            "scripts": {
+                "animate": [
+                    "default"
+                ]
+            }
+        }
+    }
+}

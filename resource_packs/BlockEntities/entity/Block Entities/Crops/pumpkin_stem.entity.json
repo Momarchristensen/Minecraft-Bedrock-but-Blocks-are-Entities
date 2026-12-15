@@ -1,0 +1,37 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "be:pumpkin_stem",
+            "geometry": {
+                "normal": "geometry.cross_double_sided",
+                "connected": "geometry.stem_connected"
+            },
+            "textures": {
+                "stage_0": "textures/entity/block_entities/crops/stem_0",
+                "stage_1": "textures/entity/block_entities/crops/stem_1",
+                "stage_2": "textures/entity/block_entities/crops/stem_2",
+                "stage_3": "textures/entity/block_entities/crops/stem_3",
+                "stage_4": "textures/entity/block_entities/crops/stem_4",
+                "stage_5": "textures/entity/block_entities/crops/stem_5",
+                "stage_6": "textures/entity/block_entities/crops/stem_6",
+                "stage_7": "textures/entity/block_entities/crops/stem_7",
+                "connected": "textures/entity/block_entities/crops/stem_connected"
+            },
+            "materials": {
+                "default": "entity_alphatest"
+            },
+            "render_controllers": [
+                "controller.render.block_entity_stem"
+            ],
+            "animations": {
+                "default": "animation.block_entity.default"
+            },
+            "scripts": {
+                "animate": [
+                    "default"
+                ]
+            }
+        }
+    }
+}

@@ -1,0 +1,36 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "be:soul_campfire",
+            "geometry": {
+                "lit": "geometry.campfire_lit",
+                "extinguished": "geometry.campfire_extinguished"
+            },
+            "textures": {
+                "lit": "textures/entity/block_entities/campfires/soul_campfire",
+                "extinguished": "textures/blocks/campfire_log"
+            },
+            "materials": {
+                "lit": "entity_alphatest_animated",
+                "extinguished": "entity_alphatest"
+            },
+            "render_controllers": [
+                "controller.render.block_entity_campfire"
+            ],
+            "animations": {
+                "default": "animation.block_entity.default",
+                "rotate": "animation.block_entity.campfire.rotate"
+            },
+            "scripts": {
+                "pre_animation": [
+                    "variable.ns = query.property('property:cardinal_direction') == 'north' || query.property('property:cardinal_direction') == 'south';"
+                ],
+                "animate": [
+                    "default",
+                    "rotate"
+                ]
+            }
+        }
+    }
+}

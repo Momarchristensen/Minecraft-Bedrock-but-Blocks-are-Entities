@@ -1,0 +1,32 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "be:pitcher_crop",
+            "geometry": {
+                "default": "geometry.pitcher_crop"
+            },
+            "textures": {
+                "stage_0": "textures/entity/block_entities/crops/pitcher_crop_0",
+                "stage_1": "textures/entity/block_entities/crops/pitcher_crop_1",
+                "stage_2": "textures/entity/block_entities/crops/pitcher_crop_2",
+                "stage_3": "textures/entity/block_entities/crops/pitcher_crop_3",
+                "stage_4": "textures/entity/block_entities/crops/pitcher_crop_4"
+            },
+            "materials": {
+                "default": "entity_alphatest_one_sided"
+            },
+            "render_controllers": [
+                "controller.render.block_entity_pitcher_crop"
+            ],
+            "animations": {
+                "default": "animation.block_entity.default"
+            },
+            "scripts": {
+                "animate": [
+                    "default"
+                ]
+            }
+        }
+    }
+}

@@ -1,0 +1,31 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "be:sculk_vein",
+            "geometry": {
+                "default": "geometry.block_all_sides"
+            },
+            "textures": {
+                "default": "textures/entity/block_entities/sculk/sculk_vein"
+            },
+            "materials": {
+                "default": "entity_alphatest_animated"
+            },
+            "render_controllers": [
+                "controller.render.block_entity_all_sides"
+            ],
+            "animations": {
+                "default": "animation.block_entity.default"
+            },
+            "scripts": {
+                "pre_animation": [
+                    "variable.direction_bits = query.property('property:multi_face_direction_bits');"
+                ],
+                "animate": [
+                    "default"
+                ]
+            }
+        }
+    }
+}

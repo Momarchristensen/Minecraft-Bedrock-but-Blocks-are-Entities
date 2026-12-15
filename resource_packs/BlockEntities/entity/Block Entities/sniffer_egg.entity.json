@@ -1,0 +1,30 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "be:sniffer_egg",
+            "geometry": {
+                "default": "geometry.sniffer_egg"
+            },
+            "textures": {
+                "not_cracked": "textures/entity/block_entities/sniffer_egg/sniffer_egg_not_cracked",
+                "slightly_cracked": "textures/entity/block_entities/sniffer_egg/sniffer_egg_slightly_cracked",
+                "very_cracked": "textures/entity/block_entities/sniffer_egg/sniffer_egg_very_cracked"
+            },
+            "materials": {
+                "default": "entity"
+            },
+            "render_controllers": [
+                "controller.render.block_entity_sniffer_egg"
+            ],
+            "animations": {
+                "default": "animation.block_entity.default"
+            },
+            "scripts": {
+                "animate": [
+                    "default"
+                ]
+            }
+        }
+    }
+}

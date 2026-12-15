@@ -1,0 +1,24 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.item_display.default": {
+			"loop": true,
+			"bones": {
+				"rightArm": {
+					"rotation": [
+						0,
+						"query.property('property:rotation')",
+						0
+					]
+				},
+				"entity": {
+					"position": [
+						"query.property('property:offset_x') * 16 / query.property('property:scale')",
+						"query.property('property:offset_y') * 16 / query.property('property:scale')",
+						"query.property('property:offset_z') * 16 / query.property('property:scale')"
+					]
+				}
+			}
+		}
+	}
+}

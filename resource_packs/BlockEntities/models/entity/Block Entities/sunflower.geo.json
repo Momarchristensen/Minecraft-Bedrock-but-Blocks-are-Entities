@@ -1,0 +1,53 @@
+{
+	"format_version": "1.12.0",
+	"minecraft:geometry": [
+		{
+			"description": {
+				"identifier": "geometry.sunflower",
+				"texture_width": 16,
+				"texture_height": 64,
+				"visible_bounds_width": 2,
+				"visible_bounds_height": 3.5,
+				"visible_bounds_offset": [0, 1.25, 0]
+			},
+			"bones": [
+				{
+					"name": "block",
+					"pivot": [0, 0, 0],
+					"cubes": [
+						{
+							"origin": [-3, 21.5, -4.25],
+							"size": [0, 8.5, 8.5],
+							"pivot": [-3, 21.5, 0],
+							"rotation": [0, 0, 18],
+							"uv": {
+								"east": {"uv": [4, 36], "uv_size": [8, 8]},
+								"west": {"uv": [4, 52], "uv_size": [8, 8]}
+							}
+						},
+						{
+							"origin": [-10.18234, 0, 0],
+							"size": [20.36468, 32, 0],
+							"pivot": [0, 0, 0],
+							"rotation": [0, 45, 0],
+							"uv": {
+								"north": {"uv": [0, 0], "uv_size": [16, 32]},
+								"south": {"uv": [0, 0], "uv_size": [16, 32]}
+							}
+						},
+						{
+							"origin": [-10.18238, 0, 0],
+							"size": [20.36468, 32, 0],
+							"pivot": [0, 0, 0],
+							"rotation": [0, -45, 0],
+							"uv": {
+								"north": {"uv": [0, 0], "uv_size": [16, 32]},
+								"south": {"uv": [0, 0], "uv_size": [16, 32]}
+							}
+						}
+					]
+				}
+			]
+		}
+	]
+}

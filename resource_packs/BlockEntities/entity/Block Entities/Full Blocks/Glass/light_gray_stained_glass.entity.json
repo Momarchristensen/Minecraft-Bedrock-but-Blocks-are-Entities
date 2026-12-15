@@ -1,0 +1,28 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "be:light_gray_stained_glass",
+            "geometry": {
+                "default": "geometry.block_same"
+            },
+            "textures": {
+                "default": "textures/blocks/glass_silver"
+            },
+            "materials": {
+                "default": "entity_alphablend"
+            },
+            "render_controllers": [
+                "controller.render.block_entity"
+            ],
+            "animations": {
+                "default": "animation.block_entity.default"
+            },
+            "scripts": {
+                "animate": [
+                    "default"
+                ]
+            }
+        }
+    }
+}

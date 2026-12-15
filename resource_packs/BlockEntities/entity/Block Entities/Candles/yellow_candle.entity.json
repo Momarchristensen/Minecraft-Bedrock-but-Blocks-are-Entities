@@ -1,0 +1,29 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "be:yellow_candle",
+            "geometry": {
+                "default": "geometry.candle"
+            },
+            "textures": {
+                "lit": "textures/blocks/candles/yellow_candle_lit",
+                "normal": "textures/blocks/candles/yellow_candle"
+            },
+            "materials": {
+                "default": "entity_alphatest"
+            },
+            "render_controllers": [
+                "controller.render.block_entity_candle"
+            ],
+            "animations": {
+                "default": "animation.block_entity.default"
+            },
+            "scripts": {
+                "animate": [
+                    "default"
+                ]
+            }
+        }
+    }
+}

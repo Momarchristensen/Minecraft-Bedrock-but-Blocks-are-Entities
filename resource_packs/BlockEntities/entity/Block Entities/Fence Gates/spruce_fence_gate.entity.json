@@ -1,0 +1,33 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "be:spruce_fence_gate",
+            "geometry": {
+                "ns": "geometry.fence_gate_ns",
+                "ew": "geometry.fence_gate_ew"
+            },
+            "textures": {
+                "default": "textures/blocks/planks_spruce"
+            },
+            "materials": {
+                "default": "entity"
+            },
+            "render_controllers": [
+                "controller.render.block_entity_fence_gate"
+            ],
+            "animations": {
+                "default": "animation.block_entity.default",
+                "fence_gate": "animation.block_entity.fence_gate.wall"
+            },
+            "scripts": {
+                "animate": [
+                    "default",
+                    {
+                        "fence_gate": "query.property('property:in_wall_bit')"
+                    }
+                ]
+            }
+        }
+    }
+}

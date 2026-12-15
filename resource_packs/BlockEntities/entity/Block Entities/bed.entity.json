@@ -1,0 +1,48 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "be:bed",
+            "geometry": {
+                "default": "geometry.bed_block"
+            },
+            "textures": {
+                "white": "textures/entity/bed/white",
+                "light_gray": "textures/entity/bed/silver",
+                "gray": "textures/entity/bed/gray",
+                "black": "textures/entity/bed/black",
+                "brown": "textures/entity/bed/brown",
+                "red": "textures/entity/bed/red",
+                "orange": "textures/entity/bed/orange",
+                "yellow": "textures/entity/bed/yellow",
+                "lime": "textures/entity/bed/lime",
+                "green": "textures/entity/bed/green",
+                "cyan": "textures/entity/bed/cyan",
+                "light_blue": "textures/entity/bed/light_blue",
+                "blue": "textures/entity/bed/blue",
+                "purple": "textures/entity/bed/purple",
+                "magenta": "textures/entity/bed/magenta",
+                "pink": "textures/entity/bed/pink"
+            },
+            "materials": {
+                "default": "entity"
+            },
+            "render_controllers": [
+                "controller.render.block_entity_bed"
+            ],
+            "animations": {
+                "default": "animation.block_entity.default",
+                "rotate": "animation.block_entity.rotate.direction"
+            },
+            "scripts": {
+                "pre_animation": [
+                    "variable.color = query.property('property:color');"
+                ],
+                "animate": [
+                    "default",
+                    "rotate"
+                ]
+            }
+        }
+    }
+}

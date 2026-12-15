@@ -1,0 +1,38 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "be:chiseled_bookshelf",
+            "geometry": {
+                "default": "geometry.chiseled_bookshelf"
+            },
+            "textures": {
+                "default": "textures/entity/block_entities/chiseled_bookshelf"
+            },
+            "materials": {
+                "default": "entity"
+            },
+            "render_controllers": [
+                "controller.render.block_entity_chiseled_bookshelf"
+            ],
+            "animations": {
+                "default": "animation.block_entity.default"
+            },
+            "scripts": {
+                "pre_animation": [
+                    "variable.direction = query.property('property:direction');",
+                    "variable.books = query.property('property:books_stored');",
+                    "variable.book_1 = math.mod(math.floor(variable.books / 1), 2);",
+                    "variable.book_2 = math.mod(math.floor(variable.books / 2), 2);",
+                    "variable.book_3 = math.mod(math.floor(variable.books / 4), 2);",
+                    "variable.book_4 = math.mod(math.floor(variable.books / 8), 2);",
+                    "variable.book_5 = math.mod(math.floor(variable.books / 16), 2);",
+                    "variable.book_6 = math.mod(math.floor(variable.books / 32), 2);"
+                ],
+                "animate": [
+                    "default"
+                ]
+            }
+        }
+    }
+}

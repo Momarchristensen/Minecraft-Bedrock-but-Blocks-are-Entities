@@ -1,0 +1,37 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "be:honey_block",
+            "geometry": {
+                "default": "geometry.honey_block"
+            },
+            "textures": {
+                "default": "textures/entity/block_entities/full_blocks/honey_block"
+            },
+            "materials": {
+                "default": "entity_alphablend"
+            },
+            "render_controllers": [
+                "controller.render.block_entity"
+            ],
+            "animations": {
+                "default": "animation.block_entity.default"
+            },
+            "scripts": {
+                "animate": [
+                    "default"
+                ],
+                "pre_animation": [
+                    "variable.squish_factor = (query.previous_squish_value + (query.current_squish_value - query.previous_squish_value) * query.frame_alpha);",
+                    "variable.bounce = 1 / ((variable.squish_factor / (query.variant * 0.5 + 1)) + 1);",
+                    "variable.horizontal_scale_amount = variable.bounce * query.variant;",
+                    "variable.vertical_scale_amount = (1 / variable.bounce) * query.variant;"
+                ],
+                "scaleX": "query.property('property:alive') ? variable.horizontal_scale_amount : 1",
+                "scaleY": "query.property('property:alive') ? variable.vertical_scale_amount : 1",
+                "scaleZ": "query.property('property:alive') ? variable.horizontal_scale_amount : 1"
+            }
+        }
+    }
+}

@@ -1,0 +1,118 @@
+{
+    "format_version": "1.26.70",
+    "minecraft:entity": {
+        "description": {
+            "identifier": "be:smooth_sandstone_stairs",
+            "is_spawnable": false,
+            "is_summonable": true,
+            "is_experimental": false,
+            "properties": {
+                "property:upside_down_bit": {
+                    "client_sync": true,
+                    "type": "bool",
+                    "default": false
+                },
+                "property:weirdo_direction": {
+                    "client_sync": true,
+                    "type": "int",
+                    "range": [
+                        0,
+                        3
+                    ],
+                    "default": 0
+                },
+                "property:visible_side": {
+                    "client_sync": true,
+                    "type": "enum",
+                    "values": [
+                        "none",
+                        "left",
+                        "right"
+                    ],
+                    "default": "none"
+                },
+                "property:inverted": {
+                    "client_sync": true,
+                    "type": "bool",
+                    "default": false
+                }
+            }
+        },
+        "components": {
+            "minecraft:health": {
+                "value": 10.0,
+                "max": 10.0
+            },
+            "minecraft:physics": {
+                "has_collision": true,
+                "has_gravity": true
+            },
+            "minecraft:is_collidable": {},
+            "minecraft:collision_box": {
+                "height": 1,
+                "width": 1
+            },
+            "minecraft:type_family": {
+                "family": [
+                    "block_entity"
+                ]
+            },
+            "minecraft:hurt_on_condition": {
+                "damage_conditions": [
+                    {
+                        "filters": {
+                            "test": "in_lava",
+                            "subject": "self",
+                            "operator": "==",
+                            "value": true
+                        },
+                        "cause": "lava",
+                        "damage_per_tick": 4
+                    }
+                ]
+            },
+            "minecraft:movement": {
+                "value": 0.25
+            },
+            "minecraft:can_climb": {},
+            "minecraft:leashable": {},
+            "minecraft:balloonable": {
+                "mass": 0.75
+            },
+            "minecraft:pushable_by_block": {},
+            "minecraft:conditional_bandwidth_optimization": {},
+            "minecraft:body_rotation_blocked": {},
+            "minecraft:fire_immune": {}
+        },
+        "component_groups": {
+            "alive": {
+                "minecraft:behavior.float": {
+                    "priority": 0
+                },
+                "minecraft:behavior.panic": {
+                    "priority": 1,
+                    "speed_multiplier": 1.25
+                },
+                "minecraft:behavior.random_stroll": {
+                    "priority": 7,
+                    "speed_multiplier": 0.8
+                },
+                "minecraft:navigation.walk": {
+                    "can_path_over_water": true,
+                    "avoid_water": true
+                },
+                "minecraft:movement.basic": {},
+                "minecraft:jump.static": {}
+            }
+        },
+        "events": {
+            "alive": {
+                "add": {
+                    "component_groups": [
+                        "alive"
+                    ]
+                }
+            }
+        }
+    }
+}

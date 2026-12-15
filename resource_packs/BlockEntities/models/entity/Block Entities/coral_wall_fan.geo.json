@@ -1,0 +1,84 @@
+{
+	"format_version": "1.21.0",
+	"minecraft:geometry": [
+		{
+			"description": {
+				"identifier": "geometry.coral_wall_fan",
+				"texture_width": 16,
+				"texture_height": 16,
+				"visible_bounds_width": 5,
+				"visible_bounds_height": 3.5,
+				"visible_bounds_offset": [0, 1.25, 0]
+			},
+			"bones": [
+				{
+					"name": "block",
+					"pivot": [0, 0, 0]
+				},
+				{
+					"name": "north",
+					"parent": "block",
+					"pivot": [0, 8, 8],
+					"cubes": [
+						{
+							"origin": [-7.3, 7.9, -5.4],
+							"size": [14.6, 0, 13.4],
+							"pivot": [0, 7.9, 8],
+							"rotation": [-10, 0, 0],
+							"uv": {
+								"up": {"uv": [0, 16], "uv_size": [16, -16]}
+							}
+						}
+					]
+				},
+				{
+					"name": "east",
+					"parent": "block",
+					"pivot": [8, 8, 0],
+					"cubes": [
+						{
+							"origin": [-5.4, 7.9, -7.3],
+							"size": [13.4, 0, 14.6],
+							"pivot": [8, 7.9, 0],
+							"rotation": [0, 0, 10],
+							"uv": {
+								"up": {"uv": [16, 16], "uv_size": [-16, -16], "uv_rotation": 90}
+							}
+						}
+					]
+				},
+				{
+					"name": "south",
+					"parent": "block",
+					"pivot": [0, 8, -8],
+					"rotation": [10, 0, 0],
+					"cubes": [
+						{
+							"origin": [-7.3, 7.90152, -8.01736],
+							"size": [14.6, 0, 13.4],
+							"uv": {
+								"up": {"uv": [16, 16], "uv_size": [-16, -16], "uv_rotation": 180}
+							}
+						}
+					]
+				},
+				{
+					"name": "west",
+					"parent": "block",
+					"pivot": [-8, 8, 0],
+					"cubes": [
+						{
+							"origin": [-8, 7.9, -7.3],
+							"size": [13.4, 0, 14.6],
+							"pivot": [-8, 7.9, 0],
+							"rotation": [0, 0, -10],
+							"uv": {
+								"up": {"uv": [0, 16], "uv_size": [16, -16], "uv_rotation": 270}
+							}
+						}
+					]
+				}
+			]
+		}
+	]
+}

@@ -1,0 +1,29 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "be:waterlily",
+            "geometry": {
+                "default": "geometry.waterlily"
+            },
+            "textures": {
+                "default": "textures/entity/block_entities/plants/waterlily"
+            },
+            "materials": {
+                "default": "entity_alphatest_one_sided"
+            },
+            "render_controllers": [
+                "controller.render.block_entity"
+            ],
+            "animations": {
+                "default": "animation.block_entity.default",
+                "rotate": "animation.block_entity.rotate.cardinal_direction"
+            },
+            "scripts": {
+                "animate": [
+                    "default","rotate"
+                ]
+            }
+        }
+    }
+}

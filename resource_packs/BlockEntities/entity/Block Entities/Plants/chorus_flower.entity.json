@@ -1,0 +1,29 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "be:chorus_flower",
+            "geometry": {
+                "default": "geometry.chorus_flower"
+            },
+            "textures": {
+                "age_0_4": "textures/blocks/chorus_flower",
+                "age_5": "textures/blocks/chorus_flower_dead"
+            },
+            "materials": {
+                "default": "entity"
+            },
+            "render_controllers": [
+                "controller.render.block_entity_chorus_flower"
+            ],
+            "animations": {
+                "default": "animation.block_entity.default"
+            },
+            "scripts": {
+                "animate": [
+                    "default"
+                ]
+            }
+        }
+    }
+}

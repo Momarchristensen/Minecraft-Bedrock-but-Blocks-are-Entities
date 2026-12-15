@@ -1,0 +1,32 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "be:dried_ghast",
+            "geometry": {
+                "default": "geometry.dried_ghast"
+            },
+            "textures": {
+                "stage_0": "textures/entity/block_entities/dried_ghast/dried_ghast_stage_0",
+                "stage_1": "textures/entity/block_entities/dried_ghast/dried_ghast_stage_1",
+                "stage_2": "textures/entity/block_entities/dried_ghast/dried_ghast_stage_2",
+                "stage_3": "textures/entity/block_entities/dried_ghast/dried_ghast_stage_3"
+            },
+            "materials": {
+                "default": "entity"
+            },
+            "render_controllers": [
+                "controller.render.block_entity_dried_ghast"
+            ],
+            "animations": {
+                "default": "animation.block_entity.default",
+                "rotate": "animation.block_entity.rotate.cardinal_direction"
+            },
+            "scripts": {
+                "animate": [
+                    "default","rotate"
+                ]
+            }
+        }
+    }
+}

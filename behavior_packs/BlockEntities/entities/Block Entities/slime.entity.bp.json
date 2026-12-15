@@ -1,0 +1,96 @@
+{
+    "format_version": "1.26.70",
+    "minecraft:entity": {
+        "description": {
+            "identifier": "be:slime",
+            "runtime_identifier": "minecraft:slime",
+            "is_spawnable": false,
+            "is_summonable": true,
+            "is_experimental": false,
+            "properties": {
+                "property:alive": {
+                    "client_sync": true,
+                    "type": "bool",
+                    "default": false
+                }
+            }
+        },
+        "components": {
+            "minecraft:health": {
+                "value": 1,
+                "max": 1
+            },
+            "minecraft:physics": {
+                "has_collision": true,
+                "has_gravity": true
+            },
+            "minecraft:is_collidable": {},
+            "minecraft:collision_box": {
+                "height": 1,
+                "width": 1
+            },
+            "minecraft:type_family": {
+                "family": [
+                    "block_entity"
+                ]
+            },
+            "minecraft:movement": {
+                "value": 0.4
+            },
+            "minecraft:can_climb": {},
+            "minecraft:leashable": {},
+            "minecraft:balloonable": {
+                "mass": 0.75
+            },
+            "minecraft:bounciness": {
+                "value": 1
+            },
+            "minecraft:pushable_by_block": {},
+            "minecraft:conditional_bandwidth_optimization": {},
+            "minecraft:body_rotation_blocked": {},
+            "minecraft:fire_immune": {}
+        },
+        "component_groups": {
+            "alive": {
+                "minecraft:behavior.slime_float": {
+                    "priority": 1,
+                    "jump_chance_percentage": 0.8,
+                    "speed_multiplier": 1.2
+                },
+                "minecraft:behavior.slime_random_direction": {
+                    "priority": 4,
+                    "add_random_time_range": 3,
+                    "turn_range": 360,
+                    "min_change_direction_time": 2.0
+                },
+                "minecraft:behavior.slime_keep_on_jumping": {
+                    "priority": 5,
+                    "speed_multiplier": 1.0
+                },
+                "minecraft:navigation.walk": {
+                    "can_path_over_water": true,
+                    "avoid_water": true
+                },
+                "minecraft:jump.static": {},
+                "minecraft:movement.jump": {
+                    "jump_delay": {
+                        "min": 0.5,
+                        "max": 1.5
+                    }
+                }
+            }
+        },
+        "events": {
+            "alive": {
+                "add": {
+                    "component_groups": [
+                        "alive"
+                    ]
+                },
+                "set_property": {
+                    "property:alive": true
+                }
+            }
+        }
+    }
+}

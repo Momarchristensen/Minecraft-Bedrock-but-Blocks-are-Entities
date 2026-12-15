@@ -1,0 +1,33 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "be:seagrass",
+            "geometry": {
+                "short": "geometry.crop",
+                "tall": "geometry.double_crop"
+            },
+            "textures": {
+                "short": "textures/entity/block_entities/plants/short_seagrass",
+                "tall": "textures/entity/block_entities/plants/tall_seagrass"
+            },
+            "materials": {
+                "default": "entity_alphatest_one_sided_animated"
+            },
+            "render_controllers": [
+                "controller.render.block_entity_seagrass"
+            ],
+            "animations": {
+                "default": "animation.block_entity.default"
+            },
+            "scripts": {
+                "pre_animation": [
+                    "variable.animation_frame_count = query.property('property:sea_grass_type') == 'default' ? 109 : 96;"
+                ],
+                "animate": [
+                    "default"
+                ]
+            }
+        }
+    }
+}

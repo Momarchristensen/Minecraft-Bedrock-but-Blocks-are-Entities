@@ -1,0 +1,35 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "be:wheat",
+            "geometry": {
+                "default": "geometry.crop"
+            },
+            "textures": {
+                "stage_0": "textures/blocks/wheat_stage_0",
+                "stage_1": "textures/blocks/wheat_stage_1",
+                "stage_2": "textures/blocks/wheat_stage_2",
+                "stage_3": "textures/blocks/wheat_stage_3",
+                "stage_4": "textures/blocks/wheat_stage_4",
+                "stage_5": "textures/blocks/wheat_stage_5",
+                "stage_6": "textures/blocks/wheat_stage_6",
+                "stage_7": "textures/blocks/wheat_stage_7"
+            },
+            "materials": {
+                "default": "entity_alphatest_one_sided"
+            },
+            "render_controllers": [
+                "controller.render.block_entity_crop"
+            ],
+            "animations": {
+                "default": "animation.block_entity.default"
+            },
+            "scripts": {
+                "animate": [
+                    "default"
+                ]
+            }
+        }
+    }
+}

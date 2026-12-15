@@ -1,0 +1,32 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "be:calibrated_sculk_sensor",
+            "geometry": {
+                "default": "geometry.calibrated_sculk_sensor"
+            },
+            "textures": {
+                "inactive": "textures/entity/block_entities/sculk/calibrated_sculk_sensor_inactive",
+                "active": "textures/entity/block_entities/sculk/calibrated_sculk_sensor_active"
+            },
+            "materials": {
+                "default": "entity_alphatest_animated"
+            },
+            "render_controllers": [
+                "controller.render.block_entity_calibrated_sculk_sensor"
+            ],
+            "animations": {
+                "default": "animation.block_entity.default"
+            },
+            "scripts": {
+                "pre_animation": [
+                    "variable.frame_count = query.property('property:sculk_sensor_phase') >= 1 ? 33 : 49;"
+                ],
+                "animate": [
+                    "default"
+                ]
+            }
+        }
+    }
+}

@@ -1,0 +1,93 @@
+{
+    "format_version": "1.26.70",
+    "minecraft:entity": {
+        "description": {
+            "identifier": "be:respawn_anchor",
+            "is_spawnable": false,
+            "is_summonable": true,
+            "is_experimental": false,
+            "properties": {
+                "property:respawn_anchor_charge": {
+                    "client_sync": true,
+                    "type": "int",
+                    "range": [
+                        0,
+                        4
+                    ],
+                    "default": 0
+                }
+            }
+        },
+        "components": {
+            "minecraft:interact": {
+                "interactions": [
+                    {
+                        "swing": true
+                    }
+                ]
+            },
+            "minecraft:health": {
+                "value": 250,
+                "max": 250
+            },
+            "minecraft:physics": {
+                "has_collision": true,
+                "has_gravity": true
+            },
+            "minecraft:is_collidable": {},
+            "minecraft:collision_box": {
+                "height": 1,
+                "width": 1
+            },
+            "minecraft:type_family": {
+                "family": [
+                    "block_entity",
+                    "respawn_anchor",
+                    "tick"
+                ]
+            },
+            "minecraft:fire_immune": {},
+            "minecraft:movement": {
+                "value": 0.25
+            },
+            "minecraft:can_climb": {},
+            "minecraft:leashable": {},
+            "minecraft:balloonable": {
+                "mass": 0.75
+            },
+            "minecraft:pushable_by_block": {},
+            "minecraft:conditional_bandwidth_optimization": {},
+            "minecraft:body_rotation_blocked": {}
+        },
+        "component_groups": {
+            "alive": {
+                "minecraft:behavior.float": {
+                    "priority": 0
+                },
+                "minecraft:behavior.panic": {
+                    "priority": 1,
+                    "speed_multiplier": 1.25
+                },
+                "minecraft:behavior.random_stroll": {
+                    "priority": 7,
+                    "speed_multiplier": 0.8
+                },
+                "minecraft:navigation.walk": {
+                    "can_path_over_water": true,
+                    "avoid_water": true
+                },
+                "minecraft:movement.basic": {},
+                "minecraft:jump.static": {}
+            }
+        },
+        "events": {
+            "alive": {
+                "add": {
+                    "component_groups": [
+                        "alive"
+                    ]
+                }
+            }
+        }
+    }
+}

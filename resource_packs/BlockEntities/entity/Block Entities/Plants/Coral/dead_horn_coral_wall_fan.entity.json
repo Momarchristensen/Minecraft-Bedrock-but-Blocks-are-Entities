@@ -1,0 +1,28 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "be:dead_horn_coral_wall_fan",
+            "geometry": {
+                "default": "geometry.coral_wall_fan"
+            },
+            "textures": {
+                "default": "textures/blocks/coral_fan_yellow_dead"
+            },
+            "materials": {
+                "default": "entity_alphatest"
+            },
+            "render_controllers": [
+                "controller.render.block_entity_coral_wall_fan"
+            ],
+            "animations": {
+                "default": "animation.block_entity.default"
+            },
+            "scripts": {
+                "animate": [
+                    "default"
+                ]
+            }
+        }
+    }
+}

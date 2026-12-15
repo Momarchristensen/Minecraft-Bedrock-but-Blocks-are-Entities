@@ -1,0 +1,31 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "be:resin_clump",
+            "geometry": {
+                "default": "geometry.block_all_sides"
+            },
+            "textures": {
+                "default": "textures/blocks/resin_clump"
+            },
+            "materials": {
+                "default": "entity_alphatest"
+            },
+            "render_controllers": [
+                "controller.render.block_entity_all_sides"
+            ],
+            "animations": {
+                "default": "animation.block_entity.default"
+            },
+            "scripts": {
+                "pre_animation": [
+                    "variable.direction_bits = query.property('property:multi_face_direction_bits');"
+                ],
+                "animate": [
+                    "default"
+                ]
+            }
+        }
+    }
+}

@@ -1,0 +1,35 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "be:sweet_berry_bush",
+            "geometry": {
+                "default": "geometry.cross_unstretched"
+            },
+            "textures": {
+                "stage_0": "textures/blocks/sweet_berry_bush_stage0",
+                "stage_1": "textures/blocks/sweet_berry_bush_stage1",
+                "stage_2": "textures/blocks/sweet_berry_bush_stage2",
+                "stage_3": "textures/blocks/sweet_berry_bush_stage3",
+                "stage_4": "textures/blocks/sweet_berry_bush_stage3",
+                "stage_5": "textures/blocks/sweet_berry_bush_stage3",
+                "stage_6": "textures/blocks/sweet_berry_bush_stage3",
+                "stage_7": "textures/blocks/sweet_berry_bush_stage3"
+            },
+            "materials": {
+                "default": "entity_alphatest_one_sided"
+            },
+            "render_controllers": [
+                "controller.render.block_entity_crop"
+            ],
+            "animations": {
+                "default": "animation.block_entity.default"
+            },
+            "scripts": {
+                "animate": [
+                    "default"
+                ]
+            }
+        }
+    }
+}

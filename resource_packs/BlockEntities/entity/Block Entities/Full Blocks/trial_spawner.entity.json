@@ -1,0 +1,37 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "be:trial_spawner",
+            "geometry": {
+                "default": "geometry.block_top_bottom"
+            },
+            "textures": {
+                "active": "textures/entity/block_entities/full_blocks/trial_spawner/trial_spawner_active",
+                "active_ominous": "textures/entity/block_entities/full_blocks/trial_spawner/trial_spawner_active_ominous",
+                "inactive": "textures/entity/block_entities/full_blocks/trial_spawner/trial_spawner_inactive",
+                "inactive_ominous": "textures/entity/block_entities/full_blocks/trial_spawner/trial_spawner_inactive_ominous",
+                "open": "textures/entity/block_entities/full_blocks/trial_spawner/trial_spawner_open",
+                "open_ominous": "textures/entity/block_entities/full_blocks/trial_spawner/trial_spawner_open_ominous"
+            },
+            "materials": {
+                "default": "entity_alphatest"
+            },
+            "render_controllers": [
+                "controller.render.block_entity_trial_spawner"
+            ],
+            "animations": {
+                "default": "animation.block_entity.default"
+            },
+            "scripts": {
+                "pre_animation": [
+                    "variable.state = query.property('property:trial_spawner_state');",
+                    "variable.ominous = query.property('property:ominous');"
+                ],
+                "animate": [
+                    "default"
+                ]
+            }
+        }
+    }
+}

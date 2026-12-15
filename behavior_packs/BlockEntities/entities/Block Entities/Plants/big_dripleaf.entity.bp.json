@@ -1,0 +1,167 @@
+{
+    "format_version": "1.26.70",
+    "minecraft:entity": {
+        "description": {
+            "identifier": "be:big_dripleaf",
+            "is_spawnable": false,
+            "is_summonable": true,
+            "is_experimental": false,
+            "properties": {
+                "property:cardinal_direction": {
+                    "client_sync": true,
+                    "type": "enum",
+                    "values": [
+                        "north",
+                        "east",
+                        "south",
+                        "west"
+                    ],
+                    "default": "south"
+                },
+                "property:big_dripleaf_tilt": {
+                    "client_sync": true,
+                    "type": "enum",
+                    "values": [
+                        "none",
+                        "unstable",
+                        "partial_tilt",
+                        "full_tilt"
+                    ],
+                    "default": "none"
+                },
+                "property:big_dripleaf_head": {
+                    "client_sync": true,
+                    "type": "bool",
+                    "default": true
+                },
+                "property:direction": {
+                    "client_sync": true,
+                    "type": "int",
+                    "range": [0, 3],
+                    "default": 0
+                }
+            }
+        },
+        "components": {
+            "minecraft:health": {
+                "value": 1,
+                "max": 1
+            },
+            "minecraft:physics": {
+                "has_collision": true,
+                "has_gravity": true
+            },
+            "minecraft:collision_box": {
+                "height": 0.9375,
+                "width": 1
+            },
+            "minecraft:type_family": {
+                "family": [
+                    "block_entity","big_dripleaf","tick"
+                ]
+            },
+            "minecraft:is_stackable": {},
+            "minecraft:hurt_on_condition": {
+                "damage_conditions": [
+                    {
+                        "filters": {
+                            "test": "in_lava",
+                            "subject": "self",
+                            "operator": "==",
+                            "value": true
+                        },
+                        "cause": "lava",
+                        "damage_per_tick": 4
+                    }
+                ]
+            },
+            "minecraft:movement": {
+                "value": 0.25
+            },
+            "minecraft:can_climb": {},
+            "minecraft:leashable": {},
+            "minecraft:balloonable": {
+                "mass": 0.75
+            },
+            "minecraft:pushable_by_block": {},
+            "minecraft:conditional_bandwidth_optimization": {},
+            "minecraft:body_rotation_blocked": {}
+        },
+        "component_groups": {
+            "alive": {
+                "minecraft:behavior.float": {
+                    "priority": 0
+                },
+                "minecraft:behavior.panic": {
+                    "priority": 1,
+                    "speed_multiplier": 1.25
+                },
+                "minecraft:behavior.random_stroll": {
+                    "priority": 7,
+                    "speed_multiplier": 0.8
+                },
+                "minecraft:navigation.walk": {
+                    "can_path_over_water": true,
+                    "avoid_water": true
+                },
+                "minecraft:movement.basic": {},
+                "minecraft:jump.static": {}
+            },
+            "full_hit_box": {
+                "minecraft:collision_box": {
+                    "height": 0.9375,
+                    "width": 1
+                },
+                "minecraft:is_collidable": {}
+            },
+            "tilted_hit_box": {
+                "minecraft:collision_box": {
+                    "height": 0.875,
+                    "width": 1
+                },
+                "minecraft:is_collidable": {}
+            },
+            "no_hit_box": {
+                "minecraft:collision_box": {
+                    "height": 1,
+                    "width": 1
+                }
+            }
+        },
+        "events": {
+            "alive": {
+                "add": {
+                    "component_groups": [
+                        "alive"
+                    ]
+                }
+            },
+            "full_hit_box": {
+                "add": {
+                    "component_groups": [
+                        "full_hit_box"
+                    ]
+                }
+            },
+            "tilted_hit_box": {
+                "add": {
+                    "component_groups": [
+                        "tilted_hit_box"
+                    ]
+                }
+            },
+           "no_hit_box": {
+                "add": {
+                    "component_groups": [
+                        "no_hit_box"
+                    ]
+                },
+                "remove": {
+                    "component_groups": [
+                        "tilted_hit_box", "full_hit_box"
+                    ]
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,30 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "be:dark_oak_trapdoor",
+            "geometry": {
+                "default": "geometry.trapdoor"
+            },
+            "textures": {
+                "default": "textures/blocks/dark_oak_trapdoor"
+            },
+            "materials": {
+                "default": "entity_alphatest_one_sided"
+            },
+            "render_controllers": [
+                "controller.render.block_entity_trapdoor"
+            ],
+            "animations": {
+                "default": "animation.block_entity.default",
+                "rotate": "animation.block_entity.trapdoor.rotate"
+            },
+            "scripts": {
+                "animate": [
+                    "default",
+                    "rotate"
+                ]
+            }
+        }
+    }
+}

@@ -1,0 +1,30 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "be:grindstone",
+            "geometry": {
+                "default": "geometry.grindstone"
+            },
+            "textures": {
+                "default": "textures/entity/block_entities/grindstone"
+            },
+            "materials": {
+                "default": "entity"
+            },
+            "render_controllers": [
+                "controller.render.block_entity_grindstone"
+            ],
+            "animations": {
+                "default": "animation.block_entity.default",
+                "rotate": "animation.block_entity.grindstone.rotate"
+            },
+            "scripts": {
+                "animate": [
+                    "default",
+                    "rotate"
+                ]
+            }
+        }
+    }
+}

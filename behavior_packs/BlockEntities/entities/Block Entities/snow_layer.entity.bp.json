@@ -1,0 +1,189 @@
+{
+    "format_version": "1.26.70",
+    "minecraft:entity": {
+        "description": {
+            "identifier": "be:snow_layer",
+            "is_spawnable": false,
+            "is_summonable": true,
+            "is_experimental": false,
+            "properties": {
+                "property:height": {
+                    "client_sync": true,
+                    "type": "int",
+                    "range": [
+                        0,
+                        7
+                    ],
+                    "default": 0
+                }
+            }
+        },
+        "components": {
+            "minecraft:health": {
+                "value": 1,
+                "max": 1
+            },
+            "minecraft:physics": {
+                "has_collision": true,
+                "has_gravity": true
+            },
+            "minecraft:collision_box": {
+                "height": 0.125,
+                "width": 1
+            },
+            "minecraft:is_collidable": {},
+            "minecraft:type_family": {
+                "family": [
+                    "block_entity",
+                    "snow_layer"
+                ]
+            },
+            "minecraft:movement": {
+                "value": 0.25
+            },
+            "minecraft:can_climb": {},
+            "minecraft:leashable": {},
+            "minecraft:balloonable": {
+                "mass": 0.75
+            },
+            "minecraft:pushable_by_block": {},
+            "minecraft:conditional_bandwidth_optimization": {},
+            "minecraft:body_rotation_blocked": {},
+            "minecraft:fire_immune": {}
+        },
+        "component_groups": {
+            "alive": {
+                "minecraft:behavior.float": {
+                    "priority": 0
+                },
+                "minecraft:behavior.panic": {
+                    "priority": 1,
+                    "speed_multiplier": 1.25
+                },
+                "minecraft:behavior.random_stroll": {
+                    "priority": 7,
+                    "speed_multiplier": 0.8
+                },
+                "minecraft:navigation.walk": {
+                    "can_path_over_water": true,
+                    "avoid_water": true
+                },
+                "minecraft:movement.basic": {},
+                "minecraft:jump.static": {}
+            },
+            "height_0": {
+                "minecraft:collision_box": {
+                    "height": 0.125,
+                    "width": 1
+                }
+            },
+            "height_1": {
+                "minecraft:collision_box": {
+                    "height": 0.25,
+                    "width": 1
+                }
+            },
+            "height_2": {
+                "minecraft:collision_box": {
+                    "height": 0.375,
+                    "width": 1
+                }
+            },
+            "height_3": {
+                "minecraft:collision_box": {
+                    "height": 0.5,
+                    "width": 1
+                }
+            },
+            "height_4": {
+                "minecraft:collision_box": {
+                    "height": 0.625,
+                    "width": 1
+                }
+            },
+            "height_5": {
+                "minecraft:collision_box": {
+                    "height": 0.75,
+                    "width": 1
+                }
+            },
+            "height_6": {
+                "minecraft:collision_box": {
+                    "height": 0.875,
+                    "width": 1
+                }
+            },
+            "height_7": {
+                "minecraft:collision_box": {
+                    "height": 1.0,
+                    "width": 1
+                }
+            }
+        },
+        "events": {
+            "alive": {
+                "add": {
+                    "component_groups": [
+                        "alive"
+                    ]
+                }
+            },
+            "height_0": {
+                "add": {
+                    "component_groups": [
+                        "height_0"
+                    ]
+                }
+            },
+            "height_1": {
+                "add": {
+                    "component_groups": [
+                        "height_1"
+                    ]
+                }
+            },
+            "height_2": {
+                "add": {
+                    "component_groups": [
+                        "height_2"
+                    ]
+                }
+            },
+            "height_3": {
+                "add": {
+                    "component_groups": [
+                        "height_3"
+                    ]
+                }
+            },
+            "height_4": {
+                "add": {
+                    "component_groups": [
+                        "height_4"
+                    ]
+                }
+            },
+            "height_5": {
+                "add": {
+                    "component_groups": [
+                        "height_5"
+                    ]
+                }
+            },
+            "height_6": {
+                "add": {
+                    "component_groups": [
+                        "height_6"
+                    ]
+                }
+            },
+            "height_7": {
+                "add": {
+                    "component_groups": [
+                        "height_7"
+                    ]
+                }
+            }
+        }
+    }
+}
