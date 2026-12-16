@@ -1,75 +1,115 @@
+"""
+Scrape every song title (and which page it was on) from
+https://www.musicnotes.com/artists/sheet-music-boss
+
+Pagination stops when the site redirects ?page=N back to the base URL.
+
+Setup:
+    pip install playwright
+    playwright install chromium
+
+Run:
+    python scrape_musicnotes.py
+"""
+
 import json
-import re
-from pathlib import Path
+import time
+from urllib.parse import urlparse, parse_qs
 
-ROOT = Path(r"C:\Users\momar\AppData\Roaming\Minecraft Bedrock\Users\6197740461419015346\games\com.mojang\minecraftWorlds\Block Entities\behavior_packs\BlockEntities\entities\Block Entities")
+from playwright.sync_api import sync_playwright, TimeoutError as PlaywrightTimeout
 
-# Set to e.g. "1.21.0" to also bump entity format_version, or None to leave it alone
-TARGET_FORMAT_VERSION = None
-BACKUP = True  # writes file.json.bak before changing anything
-
-KEY = "minecraft:pushable"
-
-
-def strip_comments(text):
-    # remove // and /* */ comments that aren't inside strings
-    pattern = re.compile(r'"(?:\\.|[^"\\])*"|//[^\n]*|/\*.*?\*/', re.S)
-    return pattern.sub(lambda m: m.group(0) if m.group(0).startswith('"') else "", text)
+BASE_URL = "https://www.musicnotes.com/artists/sheet-music-boss"
+OUTPUT_FILE = "sheet_music_boss_songs.json"
+DELAY_SECONDS = 1.5          # be polite between page loads
+HEADLESS = True              # set False if Cloudflare blocks headless mode
+MAX_PAGES = 500              # safety cap so a bug can never loop forever
 
 
-def update_pushable(node):
-    """Recursively fix every minecraft:pushable. Returns True if anything changed."""
-    changed = False
-    if isinstance(node, dict):
-        for k, v in list(node.items()):
-            if k == KEY:
-                if isinstance(v, bool):
-                    new = {"is_pushable": v, "is_pushable_by_piston": v}
-                elif isinstance(v, dict):
-                    new = {
-                        "is_pushable": v.get("is_pushable", True),
-                        "is_pushable_by_piston": v.get("is_pushable_by_piston", True),
-                    }
-                else:
-                    new = {"is_pushable": True, "is_pushable_by_piston": True}
-                if new != v:
-                    node[k] = new
-                    changed = True
-            else:
-                changed |= update_pushable(v)
-    elif isinstance(node, list):
-        for item in node:
-            changed |= update_pushable(item)
-    return changed
+def was_redirected_to_base(final_url: str) -> bool:
+    """True if the final URL no longer has a ?page= parameter."""
+    parsed = urlparse(final_url)
+    return "page" not in parse_qs(parsed.query)
+
+
+def extract_cards(page):
+    """Return a list of {title, artist, sku, url} for each card on the page."""
+    page.wait_for_selector(".browse-card", timeout=15000)
+    return page.eval_on_selector_all(
+        ".browse-card",
+        """cards => cards.map(card => {
+            const title  = card.querySelector('.browse-card-title');
+            const artist = card.querySelector('.browse-card-artist');
+            const link   = card.querySelector('a.browse-card-link');
+            return {
+                title:  title  ? title.textContent.trim()  : null,
+                artist: artist ? artist.textContent.trim() : null,
+                sku:    card.getAttribute('data-sku'),
+                url:    link   ? link.href : null,
+            };
+        })""",
+    )
 
 
 def main():
-    scanned = modified = 0
-    for path in ROOT.rglob("*.json"):
-        scanned += 1
-        raw = path.read_text(encoding="utf-8-sig")
-        if KEY not in raw:
-            continue
-        try:
-            data = json.loads(strip_comments(raw))
-        except json.JSONDecodeError as e:
-            print(f"SKIPPED (parse error): {path} -> {e}")
-            continue
+    results = {}  # page number -> list of songs
 
-        changed = update_pushable(data)
+    with sync_playwright() as p:
+        browser = p.chromium.launch(headless=HEADLESS)
+        context = browser.new_context(
+            user_agent=(
+                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+                "(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+            )
+        )
+        page = context.new_page()
 
-        if TARGET_FORMAT_VERSION and data.get("format_version") != TARGET_FORMAT_VERSION:
-            data["format_version"] = TARGET_FORMAT_VERSION
-            changed = True
+        page_num = 1
+        while page_num <= MAX_PAGES:
+            url = BASE_URL if page_num == 1 else f"{BASE_URL}?page={page_num}"
+            print(f"Loading page {page_num}: {url}")
 
-        if changed:
-            if BACKUP:
-                path.with_suffix(path.suffix + ".bak").write_text(raw, encoding="utf-8")
-            path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
-            modified += 1
-            print(f"Updated: {path}")
+            try:
+                page.goto(url, wait_until="domcontentloaded", timeout=30000)
+                # Give any client-side redirect a moment to fire
+                page.wait_for_load_state("networkidle", timeout=15000)
+            except PlaywrightTimeout:
+                print("  (timeout waiting for network idle, continuing anyway)")
 
-    print(f"\nScanned {scanned} JSON files, modified {modified}.")
+            # Past the last page the site redirects back to the base URL
+            if page_num > 1 and was_redirected_to_base(page.url):
+                print(f"  Redirected to {page.url} -> no more pages.")
+                break
+
+            try:
+                songs = extract_cards(page)
+            except PlaywrightTimeout:
+                print("  No song cards found on this page; stopping.")
+                break
+
+            if not songs:
+                print("  Empty page; stopping.")
+                break
+
+            results[page_num] = songs
+            print(f"  Found {len(songs)} songs")
+
+            page_num += 1
+            time.sleep(DELAY_SECONDS)
+
+        browser.close()
+
+    total = sum(len(v) for v in results.values())
+    output = {
+        "source": BASE_URL,
+        "total_pages": len(results),
+        "total_songs": total,
+        "pages": {str(k): v for k, v in results.items()},
+    }
+
+    with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
+        json.dump(output, f, indent=2, ensure_ascii=False)
+
+    print(f"\nDone. {total} songs across {len(results)} pages -> {OUTPUT_FILE}")
 
 
 if __name__ == "__main__":

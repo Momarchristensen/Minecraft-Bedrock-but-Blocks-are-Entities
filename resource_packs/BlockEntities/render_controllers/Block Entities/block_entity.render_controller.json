@@ -1641,6 +1641,23 @@
                 }
             ],
             "filter_lighting": true
+        },
+        "controller.render.block_entity_lectern": {
+            "textures": [
+                "texture.default"
+            ],
+            "geometry": "geometry.default",
+            "materials": [
+                {
+                    "*": "material.default"
+                }
+            ],
+            "part_visibility": [
+                {
+                    "book": "query.property('property:has_book')"
+                }
+            ],
+            "filter_lighting": true
         }
     }
 }

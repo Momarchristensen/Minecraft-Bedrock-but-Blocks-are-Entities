@@ -33,13 +33,11 @@ import {
     isDirectionName,
     lerp,
     multiplyVector,
-    normalizeAngle,
     randomInt,
     removeIdentifier,
     reverseDirection,
     rotateDirection,
-    rotationToVector,
-    subtractVectors
+    rotationToVector
 } from "./utils"
 
 export type StateValue = string | number | boolean | undefined
@@ -420,6 +418,9 @@ Block.prototype.getExtraStates = function () {
     }
     else if (this.typeId === "minecraft:waterlily") {
         return { cardinal_direction: getRandomItem(["north", "east", "south", "west"]) }
+    }
+    else if (this.typeId === "minecraft:lectern") {
+        return { has_book: this.getComponent(EntityComponentTypes.Inventory)?.container?.getItem(0) !== undefined }
     }
     return {}
 }

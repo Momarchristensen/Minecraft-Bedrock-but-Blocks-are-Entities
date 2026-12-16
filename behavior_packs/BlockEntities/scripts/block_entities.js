@@ -463,6 +463,8 @@ Block.prototype.getExtraStates = function() {
     return { is_head: this.below()?.typeId !== this.typeId };
   } else if (this.typeId === "minecraft:waterlily") {
     return { cardinal_direction: getRandomItem(["north", "east", "south", "west"]) };
+  } else if (this.typeId === "minecraft:lectern") {
+    return { has_book: this.getComponent(EntityComponentTypes.Inventory)?.container?.getItem(0) !== void 0 };
   }
   return {};
 };

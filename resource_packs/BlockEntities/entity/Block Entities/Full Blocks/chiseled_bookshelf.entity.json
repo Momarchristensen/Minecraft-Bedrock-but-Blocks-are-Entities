@@ -7,7 +7,7 @@
                 "default": "geometry.chiseled_bookshelf"
             },
             "textures": {
-                "default": "textures/entity/block_entities/chiseled_bookshelf"
+                "default": "textures/entity/block_entities/full_blocks/chiseled_bookshelf"
             },
             "materials": {
                 "default": "entity"

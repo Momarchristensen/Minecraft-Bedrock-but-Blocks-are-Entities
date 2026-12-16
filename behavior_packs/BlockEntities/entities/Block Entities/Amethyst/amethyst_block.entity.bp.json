@@ -26,20 +26,6 @@
                     "block_entity"
                 ]
             },
-            "minecraft:hurt_on_condition": {
-                "damage_conditions": [
-                    {
-                        "filters": {
-                            "test": "in_lava",
-                            "subject": "self",
-                            "operator": "==",
-                            "value": true
-                        },
-                        "cause": "lava",
-                        "damage_per_tick": 4
-                    }
-                ]
-            },
             "minecraft:movement": {
                 "value": 0.25
             },

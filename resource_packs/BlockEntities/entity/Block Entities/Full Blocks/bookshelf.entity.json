@@ -7,7 +7,7 @@
                 "default": "geometry.block_sides"
             },
             "textures": {
-                "default": "textures/entity/block_entities/bookshelf"
+                "default": "textures/entity/block_entities/full_blocks/bookshelf"
             },
             "materials": {
                 "default": "entity"

@@ -173,3 +173,5 @@ Player.prototype.getMovementVector = function () {
 //campfire lava particle
 
 //friction
+
+//brewing stand visual potions
